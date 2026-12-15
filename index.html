@@ -64,7 +64,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #hero{position:relative;height:380vh;background:#1b2226}
 #hero .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-#hero .sl.on{opacity:1}
+#hero .sl.on{opacity:1}#hero .sl picture{display:contents}
 #hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 9s ease-out}
 #hero .sl.on img{transform:scale(1)}
 #hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,19,22,.72),rgba(14,19,22,.35) 50%,rgba(14,19,22,.08)),linear-gradient(180deg,rgba(14,19,22,.5),rgba(14,19,22,0) 28%,rgba(14,19,22,.55))}
@@ -90,7 +90,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="sl on"><img src="a/h_fasad.webp" alt="Фасад дома: ставни, кованые балконы, вход с двустворчатыми дверями" style="object-position:center 42%"></div>
 <div class="sl"><img data-src="a/h_more.webp" alt="Вид с кровли на море и Голубую бухту" style="object-position:center 100%"></div>
 <div class="sl"><img data-src="a/h_arch.webp" alt="Фасад: карнизы, кронштейны балкона, ставни" style="object-position:center 30%"></div>
-<div class="sl"><img data-src="a/h_pokaz.webp" alt="Холл: двустворчатые двери в сад и хрустальная люстра" style="object-position:center 55%"></div>
+<div class="sl"><picture><source media="(max-aspect-ratio: 4/5)" data-srcset="a/h_pokaz_m.webp"><img data-src="a/h_pokaz.webp" alt="Вид из холла на гостиную: колонны, кессонный потолок, хрустальные люстры" style="object-position:center 60%"></picture></div>
 <div class="shade"></div>
 <div class="txt"><div class="wrap" style="position:relative">
 <div class="t on"><p class="k">Голубая бухта · Геленджик</p><h1>Maison Nuages</h1><p class="d">Французская вилла у Чёрного моря. Неоклассический фасад, сад с оливами и бассейн в светлом камне.</p></div>
@@ -180,31 +180,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 
 <style>
-#d3 .stage{position:relative;aspect-ratio:1800/1195;background:#141a1d;overflow:hidden;user-select:none}
-#d3 .ph,#d3 .ph img,#d3 .ph video,#d3 #m3{position:absolute;inset:0;width:100%;height:100%}
-#d3 .ph img{object-fit:cover;transition:opacity .5s}
-#d3 .ph video{object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}
-#d3 .ph video.on{opacity:1}
-#d3 #m3{display:none}#d3 #m3 canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
 #d3.model #m3{display:block}#d3.model .ph{display:none}
-#d3 .badge{position:absolute;left:16px;top:16px;background:rgba(20,26,29,.72);color:#EDE7DC;font-size:12px;letter-spacing:.06em;padding:7px 12px;pointer-events:none;z-index:3}
-#d3 .hsl{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .3s}
-#d3 .hsl.hide{opacity:0}
-#d3 .hs{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:#1B2226;color:#fff;font:600 14px Manrope,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:0}
-#d3 .hs:hover,#d3 .hs:focus-visible{background:#F5F1EA;color:#1B2226}
-#d3 .hs span{position:absolute;left:40px;white-space:nowrap;background:rgba(245,241,234,.95);color:#1E2629;font-weight:500;font-size:13px;padding:5px 10px;opacity:0;transition:opacity .2s;pointer-events:none}
-#d3 .hs:hover span,#d3 .hs:focus-visible span{opacity:1}
-#d3 .bar{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;margin-top:18px}
-#d3 .tabs button{border-color:#EDE7DC;color:#EDE7DC}#d3 .tabs button.on{background:#EDE7DC;color:#1B2226}
-#d3 .tabs button:disabled{opacity:.35;cursor:default}
-#d3 .tabs button{white-space:nowrap}#d3 .sun{white-space:nowrap}
-#d3 .sun{display:flex;align-items:center;gap:12px;font-size:14px;color:#B9BFC1}
-#d3 .sun input{width:min(260px,52vw);accent-color:#EDE7DC}
-#d3 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:#B9BFC1}
-#d3 .legend button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px 0;display:flex;gap:8px;align-items:center}
-#d3 .legend b{display:inline-flex;width:24px;height:24px;border-radius:50%;border:1px solid #EDE7DC;align-items:center;justify-content:center;font-size:12px;color:#EDE7DC}
-#d3 .legend button:hover{color:#EDE7DC}
-#d3 .note{color:#8E979A;margin-top:14px}
 #rm{position:fixed;inset:0;z-index:60;background:rgba(15,19,21,.9);display:none;align-items:center;justify-content:center;padding:20px}
 #rm.on{display:flex}#rm.dive.on{animation:rmIn .5s ease both}#rm.dive.on .box{animation:rmBox .6s cubic-bezier(.2,.7,.2,1) both}@keyframes rmIn{from{background:rgba(15,19,21,0)}}@keyframes rmBox{from{opacity:0;transform:scale(.94)}}
 #rm .box{background:var(--bg);width:min(1100px,100%);max-height:100%;overflow:auto;position:relative}
@@ -215,93 +191,200 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #rm h3{font-size:32px;line-height:1.1}
 #rm .meta p{margin:4px 0 0;color:var(--mut);font-size:14px}
 #rm .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:rgba(245,241,234,.92);font-size:26px;cursor:pointer;z-index:2}
-@media(max-width:600px){#d3 .hs{width:30px;height:30px;font-size:13px}#d3 .hs span{display:none}#d3 .bar{flex-direction:column;align-items:stretch}#d3 .tabs button{flex:1;padding:0 8px}}
 </style>
+<style>
+#xp{position:relative;height:520vh;background:#121719;color:#EDE7DC}
+#xp .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#xp #xc{position:absolute;inset:0}
+#xp #xc canvas{display:block;width:100%!important;height:100%!important}
+#xp .xcap{position:absolute;left:0;right:0;bottom:clamp(40px,10vh,110px);pointer-events:none}
+#xp .xcap .wrap{position:relative;min-height:220px}
+#xp .st{position:absolute;bottom:0;left:clamp(16px,4vw,48px);width:min(440px,calc(100% - 32px));opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s;background:rgba(18,23,25,.72);padding:22px 24px;backdrop-filter:blur(6px)}
+#xp .st.on{opacity:1;transform:none}
+#xp .st p.k{font-size:12px;letter-spacing:.12em;color:#9FB0B8;margin:0 0 10px;font-weight:600}
+#xp .st h3{font:400 clamp(28px,3.2vw,40px)/1.1 var(--serif);margin:0 0 12px}
+#xp .st p.d{margin:0;color:#CFC8BC;line-height:1.6;font-size:15px}
+#xp .head{position:absolute;top:clamp(80px,12vh,120px);left:0;right:0;pointer-events:none}
+#xp .head .over{color:#9FB0B8}
+#xp .prog{position:absolute;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+#xp .prog i{display:block;width:3px;height:28px;background:rgba(237,231,220,.2);transition:background .4s}
+#xp .prog i.on{background:#EDE7DC}
+#xp .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8E979A;font-size:14px}
+@media(max-width:600px){#xp .st{left:16px;right:16px;max-width:none;padding:16px 18px}#xp .st h3{font-size:26px}#xp .prog{display:none}}
+#d3 .stage{position:relative;aspect-ratio:1800/1195;background:#141a1d;overflow:hidden;user-select:none}
+#d3 .ph,#d3 .ph img,#d3 #m3{position:absolute;inset:0;width:100%;height:100%}
+#d3 .ph img{object-fit:cover;transition:opacity .5s}
+#d3 #m3{opacity:0;transition:opacity .5s;pointer-events:none}#d3 #m3 canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
+#d3.live #m3{opacity:1;pointer-events:auto}#d3.live .ph{opacity:0;pointer-events:none}
+#d3 .ph{transition:opacity .5s}
+#d3 .badge{position:absolute;left:16px;top:16px;background:rgba(20,26,29,.72);color:#EDE7DC;font-size:12px;letter-spacing:.06em;padding:7px 12px;pointer-events:none;z-index:3}
+#d3 .hsl{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .3s}
+#d3 .hsl.hide{opacity:0}
+#d3 .hs{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:#1B2226;color:#fff;font:600 14px Manrope,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+#d3 .hs.cam{background:#EDE7DC;color:#1B2226;width:38px;height:38px}
+#d3 .hs.cam svg{width:18px;height:18px}
+#d3 .hs:hover,#d3 .hs:focus-visible{background:#F5F1EA;color:#1B2226}
+#d3 .hs span{position:absolute;left:42px;white-space:nowrap;background:rgba(245,241,234,.95);color:#1E2629;font-weight:500;font-size:13px;padding:5px 10px;opacity:0;transition:opacity .2s;pointer-events:none}
+#d3 .hs:hover span,#d3 .hs:focus-visible span{opacity:1}
+#d3 .tip{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(20,26,29,.72);color:#EDE7DC;font-size:13px;padding:8px 14px;pointer-events:none;transition:opacity .5s;z-index:3;white-space:nowrap}
+#d3 .spin{position:absolute;right:16px;top:16px;z-index:3;min-height:40px;padding:0 16px;border:1px solid #EDE7DC;background:rgba(20,26,29,.72);color:#EDE7DC;font:14px Manrope,sans-serif;cursor:pointer}
+#d3 .spin:hover{background:#EDE7DC;color:#1B2226}
+#d3 .pt{position:absolute;inset:0;z-index:4;display:none;align-items:stretch;justify-content:center;pointer-events:none}
+#d3 .pt.on{display:flex}
+#d3 .pt img{height:100%;width:auto;max-width:100%;object-fit:contain;opacity:0;transition:opacity .25s;pointer-events:none}
+#d3 .ptc{position:absolute;left:16px;right:16px;bottom:16px;z-index:5;display:none;gap:14px;align-items:center;flex-wrap:wrap;background:rgba(20,26,29,.82);padding:12px 16px;color:#EDE7DC;font-size:14px}
+#d3 .ptc.on{display:flex}
+#d3 .ptc input{flex:1;min-width:140px;accent-color:#EDE7DC}
+#d3 .ptc button{min-height:40px;padding:0 14px;border:1px solid #EDE7DC;background:transparent;color:#EDE7DC;font:14px Manrope,sans-serif;cursor:pointer}
+#d3 .bar{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;justify-content:space-between;margin-top:18px}
+#d3 .tabs button{border-color:#EDE7DC;color:#EDE7DC;white-space:nowrap}#d3 .tabs button.on{background:#EDE7DC;color:#1B2226}
+#d3 .sunb{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;font-size:14px;color:#B9BFC1}
+#d3 .sunb select{min-height:44px;background:transparent;color:#EDE7DC;border:1px solid #EDE7DC;font:14px Manrope,sans-serif;padding:0 10px}
+#d3 .sunb select option{color:#1B2226}
+#d3 .sunb label{display:flex;align-items:center;gap:10px;white-space:nowrap}
+#d3 .sunb input{width:min(220px,48vw);accent-color:#EDE7DC}
+#d3 .sunb output{min-width:44px;color:#EDE7DC;font-variant-numeric:tabular-nums}
+#d3 .sunr{color:#B9BFC1;font-size:14px;margin:12px 0 0;min-height:22px}
+#d3 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:14px;color:#B9BFC1}
+#d3 .legend button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:6px 0;display:flex;gap:8px;align-items:center}
+#d3 .legend b{display:inline-flex;width:24px;height:24px;border-radius:50%;border:1px solid #EDE7DC;align-items:center;justify-content:center;font-size:12px;color:#EDE7DC}
+#d3 .legend button:hover{color:#EDE7DC}
+#d3 .note{color:#8E979A;margin-top:14px}
+@media(max-width:600px){#d3 .ptc{left:8px;right:8px;bottom:8px;padding:10px 12px;gap:8px 12px}#d3 .ptc label{order:3;flex-basis:100%}#d3 .ptc button{margin-left:auto}#d3 .stage{aspect-ratio:4/5}#d3 .hs{width:30px;height:30px;font-size:13px}#d3 .hs span{display:none}#d3 .bar{flex-direction:column;align-items:stretch}#d3 .tabs button{flex:1;padding:0 8px}#d3 .tip{font-size:12px}#d3 .ph img{object-position:60% 50%}}
+</style>
+<section id="xp" aria-label="Дом по этажам"><div class="pin">
+<div id="xc" aria-hidden="true"><div class="ld" id="xld">Загружаем 3D-модель…</div></div>
+<div class="head"><div class="wrap"><p class="over">Дом по этажам</p></div></div>
+<div class="xcap"><div class="wrap">
+<div class="st on"><p class="k">Maison Nuages</p><h3>Цоколь, два этажа и плоская кровля</h3><p class="d">Прокрутите вниз: дом раскроется по этажам. Модель построена по рабочим чертежам и фотосессии, мебель стоит как в доме.</p></div>
+<div class="st"><p class="k">Кровля</p><h3>Эксплуатируемая кровля</h3><p class="d">Гравий и плиты, высокий парапет, наружные блоки кондиционеров у задней стены. Подъём по чёрной металлической лестнице вдоль заднего фасада.</p></div>
+<div class="st"><p class="k">2 этаж · 96,6 м²</p><h3>Три спальни и кабинет</h3><p class="d">Хозяйская спальня 14,9 м² с гардеробной и ванной, спальня с балконом 17,6 м², гостевая 14,0 м², кабинет 16,1 м² с выходом на террасу 18,4 м².</p></div>
+<div class="st"><p class="k">1 этаж · 107,4 м²</p><h3>Гостиная 51,3 м² и терраса</h3><p class="d">Диванная зона на каменном подиуме, стол на восемь персон у дверей на террасу 25,6 м². Кухня 17,9 м², каминная 14,0 м², холл с шахматным полом и лестницей.</p></div>
+<div class="st"><p class="k">Цоколь</p><h3>Отдых и инженерия</h3><p class="d">Комната отдыха с выходом на улицу, сауна, душ и туалет. Котельная с котлами дома и бассейна, инженерная со скважиной и баками.</p></div>
+</div></div>
+<div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+</div></section>
+
 <section id="d3" class="dark sec"><div class="wrap">
-<div class="shead rv"><div><p class="over">Дом в 3D</p><h2 class="h2" style="margin:0">Выберите этаж</h2></div>
-<div class="tabs" id="d3mode" role="group" aria-label="Режим просмотра" hidden style="display:none"><button class="on" data-m="photo">Фото</button><button data-m="model">3D-модель</button></div></div>
+<div class="shead rv"><div><p class="over">Дом в 3D</p><h2 class="h2" style="margin:0">Выберите этаж</h2></div></div>
 <div class="stage rv" id="d3stage">
- <div class="ph"><img id="d3d" alt="Дом Maison Nuages, визуализация" src="a/d3_all_d.webp" loading="lazy" decoding="async"><img id="d3n" alt="" src="a/d3_all_n.webp" style="opacity:0" loading="lazy" decoding="async"><video id="d3v" muted playsinline preload="none" aria-hidden="true"></video></div>
- <div id="m3" aria-label="Интерактивная 3D-модель дома: вращайте мышью или пальцем"></div>
+ <div class="ph"><img id="d3d" alt="Дом Maison Nuages, визуализация" src="a/d3_all_d.webp" loading="lazy" decoding="async"><img id="d3n" alt="" src="a/d3_all_n.webp" style="opacity:0" loading="lazy" decoding="async"></div>
+ <div id="m3" aria-label="Интерактивная 3D-модель дома: потяните, чтобы повернуть"></div>
+ <div class="pt" id="d3pt"><img id="d3pi" alt=""></div>
  <div class="badge" id="d3badge">Визуализация</div>
+ <button class="spin" id="d3spin">Покрутить в 3D</button>
  <div class="hsl" id="d3hs"></div>
+ <div class="tip" id="d3tip" style="opacity:0;max-width:calc(100% - 32px);white-space:normal;text-align:center">Потяните, чтобы повернуть · колёсико или два пальца — приблизить</div>
+ <div class="ptc" id="d3ptc"><span id="d3ptl"></span><label style="display:flex;align-items:center;gap:10px;flex:1">3D<input type="range" id="d3pr" min="0" max="100" value="100" aria-label="Сравнение: 3D-модель и фото">Фото</label><button id="d3pb">← К этажу</button></div>
 </div>
 <div class="bar">
  <div class="tabs" id="d3fl" role="group" aria-label="Этаж"><button class="on" data-f="all">Дом</button><button data-f="etazh1">1 этаж</button><button data-f="etazh2">2 этаж</button><button data-f="cokol">Цоколь</button></div>
- <label class="sun"><span aria-hidden="true">☀</span><input type="range" id="d3t" min="0" max="100" value="0" aria-label="Время суток: день — вечер"><span aria-hidden="true">☾</span> День — вечер</label>
+ <div class="sunb"><label>Месяц <select id="d3m" aria-label="Месяц"><option value="0">январь</option><option value="1">февраль</option><option value="2">март</option><option value="3">апрель</option><option value="4">май</option><option value="5" selected>июнь</option><option value="6">июль</option><option value="7">август</option><option value="8">сентябрь</option><option value="9">октябрь</option><option value="10">ноябрь</option><option value="11">декабрь</option></select></label>
+ <label><span aria-hidden="true">☀</span><input type="range" id="d3h" min="6" max="22" step="0.25" value="13" aria-label="Время суток"><output id="d3o">13:00</output></label></div>
 </div>
+<p class="sunr" id="d3sr" aria-live="polite"></p>
 <ul class="legend" id="d3lg"></ul>
-<p class="note" id="d3note">Фотореалистичные виды — визуализация по рабочим чертежам, фотосессии 12.12.2026 и сверке с собственником: расстановка мебели и оборудования как в доме, бассейн показан с водой. Цифры на этаже открывают настоящие панорамы и фото комнат. 3D-модель построена по чертежам: её можно вращать, приближать колёсиком или двумя пальцами и сдвигать правой кнопкой мыши. Если повернуть дом, видны приямок вдоль цоколя и лестница к нему.</p>
+<p class="note" id="d3note">«Дом» — фотореалистичная визуализация по чертежам и фото. Этажи — 3D-модель: стены, окна и мебель по рабочим чертежам и фотосессии 12.12.2026, её можно вращать и приближать. Цифры открывают панорамы и фото комнат, значок камеры — то же место на фото. Солнце считается по месяцу и времени для Геленджика, терраса и бассейн смотрят на северо-запад.</p>
 </div></section>
 <div id="rm" role="dialog" aria-modal="true" aria-labelledby="rmT"><div class="box"><button class="x" aria-label="Закрыть">×</button><div class="pv" id="rmV" role="img"></div><div class="meta"><div><h3 id="rmT"></h3><p id="rmS"></p></div><a class="btn" href="#visit" id="rmB">Записаться на показ</a></div></div></div>
 <script>
 (()=>{
-const R={ // фото-режим: координаты на кадре (доли), что открывать
- etazh1:[['Гостиная','51,3 м²',.641,.479,'pano_1719',1],['Кухня','17,9 м²',.302,.519,'pano_1521',1],['Каминная','14,0 м²',.318,.363,'pano_1520',1],['Холл','11,6 м²',.441,.519,'w_holl',0],['Терраса','25,6 м²',.64,.78,'w_terrasa',0]],
- etazh2:[['Хозяйская спальня','14,9 м²',.71,.35,'pano_1973',1],['Ванная хозяйской спальни','8,9 м²',.70,.55,'w_vanna',0],['Кабинет','16,1 м²',.571,.513,'pano_1915',1],['Гардероб','8,2 м²',.579,.366,'w_garderob',0],['Холл и лестница','11,9 м²',.44,.36,'w_lestnica2',0],['Спальня с балконом','17,6 м²',.283,.50,'pano_1834',1],['Гостевая спальня','14,0 м²',.31,.30,'pano_1795',1]],
- cokol:[['Комната отдыха','15,2 м²',.38,.72,'w_otdyh',0],['Сауна','7,6 м²',.65,.58,'pano_2161',1],['Котельная','9,5 м²',.42,.40,'e_kotelnaya',0]]
+const R={ // rooms: name, area, media, is panorama
+ etazh1:[['Гостиная','51,3 м²','pano_1719',1],['Кухня','17,9 м²','pano_1521',1],['Каминная','14,0 м²','pano_1520',1],['Холл','11,6 м²','w_holl',0],['Терраса','25,6 м²','w_terrasa',0]],
+ etazh2:[['Хозяйская спальня','14,9 м²','pano_1973',1],['Ванная хозяйской спальни','8,9 м²','w_vanna',0],['Кабинет','16,1 м²','pano_1915',1],['Гардероб','8,2 м²','w_garderob',0],['Холл и лестница','11,9 м²','w_lestnica2',0],['Спальня с балконом','17,6 м²','pano_1834',1],['Гостевая спальня','14,0 м²','pano_1795',1]],
+ cokol:[['Комната отдыха','15,2 м²','w_otdyh',0],['Сауна','7,6 м²','pano_2161',1],['Котельная','9,5 м²','e_kotelnaya',0]]
 };
 const KEY={'Гостиная|51,3 м²':0,'Кухня|17,9 м²':1,'Каминная|14,0 м²':2,'Холл|11,6 м²':3,'Терраса|25,6 м²':4,'Спальня|14,9 м²':0,'С/у|8,9 м²':1,'Кабинет|16,1 м²':2,'Гардероб|8,2 м²':3,'Холл|11,9 м²':4,'Спальня|17,6 м²':5,'Спальня|14,0 м²':6,'Комната отдыха|15,2 м²':0,'Сауна|7,6 м²':1,'Котельная|9,5 м²':2};
-const PH={all:'all',etazh1:'e1',etazh2:'e2',cokol:'ck'},ORD=['all','etazh1','etazh2'];
-const CLIP={'all>etazh1':'a/d3_up1.mp4','etazh1>all':'a/d3_up1r.mp4','etazh1>etazh2':'a/d3_up2.mp4','etazh2>etazh1':'a/d3_up2r.mp4'};
-const sec=document.getElementById('d3'),dI=document.getElementById('d3d'),nI=document.getElementById('d3n'),vid=document.getElementById('d3v'),hs=document.getElementById('d3hs'),lg=document.getElementById('d3lg'),tR=document.getElementById('d3t'),badge=document.getElementById('d3badge');
-let mode='photo',fl='all',busy=false,H3=null,mSpots=[];
-const t=()=>tR.value/100;
+const PT=[ // photo-from-this-point: camera pose and photo
+ {fl:'etazh1',img:'pt_1543',name:'Холл от входной двери',pose:{pos:[1.751,1.6,-1.82],tgt:[1.751,1.679,3.18],fov:71.6}},
+ {fl:'etazh1',img:'pt_1403',name:'Кухня от двери холла',pose:{pos:[2.823,1.6,-0.155],tgt:[7.762,1.6,-0.937],fov:71.6}}];
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const $=s=>document.getElementById(s);
+const sec=$('d3'),dI=$('d3d'),nI=$('d3n'),hs=$('d3hs'),lg=$('d3lg'),badge=$('d3badge'),spin=$('d3spin'),tip=$('d3tip'),mS=$('d3m'),hS=$('d3h'),hO=$('d3o'),sr=$('d3sr');
+let fl='all',live=false,H3=null,loading=null,ptOn=null,flying=false,spots=[];
+/* sun position (NOAA), 15th of month, UTC+3, Gelendzhik */
+function sunPos(month,hour){const doy=[15,46,74,105,135,166,196,227,258,288,319,349][month],g=2*Math.PI/365*(doy-1+(hour-12)/24);
+ const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ const ha=((hour*60+eq+4*37.99-180)/4-180)*Math.PI/180,la=44.585*Math.PI/180,cz=Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha),zen=Math.acos(Math.max(-1,Math.min(1,cz)));
+ let az=Math.acos(Math.max(-1,Math.min(1,(Math.sin(la)*Math.cos(zen)-Math.sin(dec))/(Math.cos(la)*Math.sin(zen)))))*180/Math.PI;az=ha>0?(az+180)%360:(540-az)%360;return{el:90-zen*180/Math.PI,az}}
+const DIRS=['с севера','с северо-востока','с востока','с юго-востока','с юга','с юго-запада','с запада','с северо-запада'];
+const fmt=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round((h%1)*60)).padStart(2,'0');
+function sun(){const m=+mS.value,h=+hS.value,s=sunPos(m,h);hO.textContent=fmt(h);
+ let t='15 '+MON[m]+', '+fmt(h)+' · ';
+ if(s.el<=0)t+='солнце за горизонтом, горит свет';
+ else{t+='солнце '+DIRS[Math.round(s.az/45)%8]+', на высоте '+Math.round(s.el)+'°';const c=Math.cos((s.az-317)*Math.PI/180),reach=8.4/Math.tan(Math.max(s.el,1)*Math.PI/180)*Math.max(0,-c);t+=c>0.2?' · солнце на фасаде с террасой и на бассейне':reach<3.7?' · бассейн на солнце':reach>7.1?' · бассейн в тени дома':' · тень дома закрывает часть бассейна'}
+ sr.textContent=t;
+ nI.style.opacity=Math.max(0,Math.min(1,(4-s.el)/8));
+ if(H3)H3.setSun(m,h)}
+mS.onchange=sun;hS.oninput=sun;
 function list(){return R[fl]||[]}
-function legend(){lg.innerHTML='';list().forEach((r,i)=>{const li=document.createElement('li');li.innerHTML='<button><b>'+(i+1)+'</b>'+r[0]+' · '+r[1]+'</button>';li.firstChild.onclick=()=>dive(r,fl!=='all'&&mode==='photo'?[r[2],r[3]]:null);lg.appendChild(li)})}
-function dots(pos){ // pos: [[x,y],...] в долях, по индексу list()
- hs.innerHTML='';list().forEach((r,i)=>{const p=pos[i];if(!p)return;const b=document.createElement('button');b.className='hs';b.style.left=p[0]*100+'%';b.style.top=p[1]*100+'%';b.innerHTML=(i+1)+'<span>'+r[0]+' · '+r[1]+'</span>';b.setAttribute('aria-label',r[0]+', '+r[1]+': открыть');b.onclick=()=>dive(r,p);hs.appendChild(b)})}
-function photoDots(){dots(fl==='all'?[]:list().map(r=>[r[2],r[3]]))}
-function setImgs(k){const p=PH[k];dI.src='a/d3_'+p+'_d.webp';nI.src='a/d3_'+p+'_n.webp';nI.style.opacity=t()}
-function play(src){return new Promise(res=>{vid.src=src;vid.currentTime=0;let done=false;const end=()=>{if(done)return;done=true;res()};vid.onended=end;vid.onerror=end;setTimeout(end,9000);vid.play().then(()=>vid.classList.add('on')).catch(end)})}
-async function goPhoto(k){
- if(busy||k===fl)return;busy=true;hs.classList.add('hide');
- if(true){/* video transitions off until re-rendered */const ph=document.querySelector('#d3 .ph');ph.style.transition='opacity .35s';ph.style.opacity=0;await new Promise(r=>setTimeout(r,360));setImgs(k);await new Promise(r=>{dI.complete?r():dI.onload=r;setTimeout(r,1500)});ph.style.opacity=1;fl=k;legend();photoDots();hs.classList.remove('hide');busy=false;return}
- const a=ORD.indexOf(fl),b=ORD.indexOf(k),st=a<b?1:-1;
- for(let i=a;i!==b;i+=st){const from=ORD[i],to=ORD[i+st],c=CLIP[from+'>'+to];
-  if(c&&t()<.5&&!matchMedia('(prefers-reduced-motion: reduce)').matches){await play(c);setImgs(to);await new Promise(r=>setTimeout(r,60));vid.classList.remove('on')}
-  else setImgs(to)}
- fl=k;legend();photoDots();hs.classList.remove('hide');busy=false}
+function legend(){lg.innerHTML='';list().forEach((r,i)=>{const li=document.createElement('li');li.innerHTML='<button><b>'+(i+1)+'</b>'+r[0]+' · '+r[1]+'</button>';li.firstChild.onclick=()=>go(r,i);lg.appendChild(li)});
+ if(fl==='etazh1')PT.forEach((p,i)=>{const li=document.createElement('li');li.innerHTML='<button><b>◉</b>'+p.name+' — фото из этой точки</button>';li.firstChild.onclick=()=>photo(i);lg.appendChild(li)})}
+const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+function dots(){ // hotspot positions from 3D
+ if(!live||fl==='all'||ptOn!=null||flying){hs.innerHTML='';return}
+ const pos=[];spots.forEach(o=>{const i=KEY[o.name+'|'+o.area];if(i!=null&&o.vis&&o.yp>0.03&&o.yp<0.97&&o.xp>0.03&&o.xp<0.97)pos[i]=[o.xp,o.yp]});
+ const cams=fl==='etazh1'&&H3?PT.map(p=>{const q=H3.project(p.pose.pos);return q.vis&&q.xp>0.03&&q.xp<0.97&&q.yp>0.03&&q.yp<0.97?[q.xp,q.yp]:null}):[];
+ const want=list().length+cams.length;
+ if(hs.children.length!==want){hs.innerHTML='';list().forEach((r,i)=>{const b=document.createElement('button');b.className='hs';b.innerHTML=(i+1)+'<span>'+r[0]+' · '+r[1]+'</span>';b.setAttribute('aria-label',r[0]+', '+r[1]+': открыть');b.onclick=()=>go(r,i);hs.appendChild(b)});
+  cams.forEach((c,i)=>{const b=document.createElement('button');b.className='hs cam';b.innerHTML=CAM+'<span>'+PT[i].name+': фото из этой точки</span>';b.setAttribute('aria-label',PT[i].name+': фото из этой точки');b.onclick=()=>photo(i);hs.appendChild(b)})}
+ const bs=hs.children;list().forEach((r,i)=>{const b=bs[i],p=pos[i];if(!p){b.style.display='none';return}b.style.display='';b.style.left=p[0]*100+'%';b.style.top=p[1]*100+'%'});
+ cams.forEach((c,i)=>{const b=bs[list().length+i];if(!c){b.style.display='none';return}b.style.display='';b.style.left=c[0]*100+'%';b.style.top=c[1]*100+'%'})}
 function loadJS(s){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
-async function initModel(){
- if(H3)return H3;
- await loadJS('a/three.min.js');await loadJS('a/OrbitControls.js');await loadJS('a/house3d.js');
- const M=await (await fetch('a/model.json')).json();
- H3=House3D(document.getElementById('m3'),M,{view:fl,time:t(),onFrame:s=>{mSpots=s;if(mode!=='model')return;const w=hs.clientWidth,h=hs.clientHeight,pos=[];s.forEach(o=>{const i=KEY[o.name+'|'+o.area];if(i!=null&&o.yp>0&&o.yp<1&&o.xp>0&&o.xp<1)pos[i]=[o.xp,o.yp]});const bs=hs.children;if(bs.length&&bs.length===list().length){list().forEach((r,i)=>{const b=bs[i],p=pos[i];if(!p){b.style.display='none';return}b.style.display='';b.style.left=p[0]*100+'%';b.style.top=p[1]*100+'%'})}else dots(pos)}});
- return H3}
-async function setMode(m){
- mode=m;document.querySelectorAll('#d3mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
- sec.classList.toggle('model',m==='model');badge.textContent=m==='model'?'3D-модель по чертежам':'Визуализация';
- if(m==='model'){hs.innerHTML='';try{const h=await initModel();h.resume();h.show(fl);h.setTime(t())}catch(e){badge.textContent='3D-модель не загрузилась';}}
- else{if(H3)H3.pause();setImgs(fl);markFl();legend();photoDots()}
- }
-function markFl(){document.querySelectorAll('#d3fl button').forEach(b=>b.classList.toggle('on',b.dataset.f===fl))}
-document.querySelectorAll('#d3mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-document.querySelectorAll('#d3fl button').forEach(b=>b.onclick=async()=>{const k=b.dataset.f;
- if(mode==='model'){fl=k;markFl();legend();hs.innerHTML='';if(H3)H3.show(k);return}
- const prev=fl;document.querySelectorAll('#d3fl button').forEach(x=>x.classList.toggle('on',x.dataset.f===k));await goPhoto(k)});
-tR.oninput=()=>{nI.style.opacity=t();if(H3)H3.setTime(t())};
-// модальное окно комнаты
-const rm=document.getElementById('rm'),pv=document.getElementById('rmV');let px=0,drag=null,auto=null,last=null;
-function openR(r){last=document.activeElement;document.getElementById('rmT').textContent=r[0];document.getElementById('rmS').textContent=r[1]+(r[5]?' · панорама, потяните в стороны':' · фото 12.12.2026');
- pv.className='pv'+(r[5]?'':' img');pv.style.backgroundImage='url(a/'+r[4]+'.webp)';pv.style.backgroundPosition=r[5]?'0 0':'center';pv.setAttribute('aria-label',r[0]);px=0;
+window.MN3D=window.MN3D||{};
+MN3D.get=()=>{if(loading)return loading;loading=(async()=>{if(!window.THREE)await loadJS('a/three.min.js');if(!THREE.OrbitControls)await loadJS('a/OrbitControls.js');if(!window.House3D)await loadJS('a/house3d.js');
+ const M=await(await fetch('a/model.json')).json();const box=document.createElement('div');box.style.cssText='position:absolute;inset:0';$('m3').appendChild(box);
+ const H=House3D(box,M,{view:'all',base:'a/3d/',month:+mS.value,hour:+hS.value,onFrame:s=>{if(MN3D.owner==='d3'){spots=s;dots()}},onInteract:()=>{tip.style.opacity=0}});
+ H.pause();MN3D.H=H;MN3D.box=box;return H})();return loading};
+MN3D.owner=null;
+async function ensure(){const H=await MN3D.get();H3=H;H.camera.clearViewOffset();if(MN3D.owner!=='d3'){MN3D.owner='d3';H.mount(MN3D.box.parentNode===$('m3')?MN3D.box:(()=>{$('m3').appendChild(MN3D.box);return MN3D.box})())}H.setSun(+mS.value,+hS.value);H.resume();return H}
+async function show(k){fl=k;document.querySelectorAll('#d3fl button').forEach(b=>b.classList.toggle('on',b.dataset.f===k));closePhoto(true);
+ if(k==='all'&&!live){sec.classList.remove('live');badge.textContent='Визуализация';spin.textContent='Покрутить в 3D';legend();hs.innerHTML='';if(H3)H3.pause();return}
+ live=true;sec.classList.add('live');badge.textContent=k==='all'?'3D-модель':'3D-модель · '+({etazh1:'1 этаж',etazh2:'2 этаж',cokol:'цоколь'})[k];spin.textContent=k==='all'?'Фотовид':'Весь дом';
+ try{const H=await ensure();H.show(k);tip.style.opacity=1;setTimeout(()=>tip.style.opacity=0,4200)}catch(e){badge.textContent='3D-модель не загрузилась';sec.classList.remove('live');live=false}
+ legend()}
+spin.onclick=()=>{if(fl==='all'){live=!live;show('all')}else{show('all')}};
+document.querySelectorAll('#d3fl button').forEach(b=>b.onclick=()=>{const k=b.dataset.f;if(k==='all')live=false;show(k)});
+/* room: fly the camera in, then open the panorama */
+function go(r,i){if(!live||fl==='all'||!H3){openR(r);return}
+ const s=spots.find(o=>KEY[o.name+'|'+o.area]===i);if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches){openR(r);return}
+ flying=true;hs.innerHTML='';H3.fly(s.mm,()=>{rm.classList.add('dive');openR(r)})}
+/* photo from this point */
+const pt=$('d3pt'),pi=$('d3pi'),ptc=$('d3ptc'),pr=$('d3pr');
+function photo(i){const p=PT[i];if(!H3)return;ptOn=i;hs.innerHTML='';pi.src='a/'+p.img+'.webp';pi.alt=p.name+', фото 12.12.2026';$('d3ptl').textContent=p.name;pi.style.opacity=0;pr.value=0;
+ pt.classList.add('on');H3.pose(p.fl,p.pose,false,()=>{ptc.classList.add('on');let v=0;const t0=performance.now();const step=n=>{v=Math.min(1,(n-t0)/900);pr.value=v*100;pi.style.opacity=v;if(v<1&&ptOn===i)requestAnimationFrame(step)};requestAnimationFrame(step)})}
+pr.oninput=()=>{pi.style.opacity=pr.value/100};
+function closePhoto(silent){if(ptOn==null)return;ptOn=null;pt.classList.remove('on');ptc.classList.remove('on');pi.style.opacity=0;if(!silent&&H3)H3.show(fl)}
+$('d3pb').onclick=()=>closePhoto();
+/* room modal */
+const rm=$('rm'),pv=$('rmV');let px=0,drag=null,auto=null,last=null;
+function openR(r){last=document.activeElement;$('rmT').textContent=r[0];$('rmS').textContent=r[1]+(r[3]?' · панорама, потяните в стороны':' · фото 12.12.2026');
+ pv.className='pv'+(r[3]?'':' img');pv.style.backgroundImage='url(a/'+r[2]+'.webp)';pv.style.backgroundPosition=r[3]?'0 0':'center';pv.setAttribute('aria-label',r[0]);px=0;
  rm.classList.add('on');document.body.style.overflow='hidden';rm.querySelector('.x').focus();
- clearInterval(auto);if(r[5])auto=setInterval(()=>{if(!drag){px-=.6;pv.style.backgroundPositionX=px+'px'}},16)}
-let dived=false;
-function dive(r,p){const ph=document.querySelector('#d3 .ph');
- if(!p||mode!=='photo'||matchMedia('(prefers-reduced-motion: reduce)').matches){openR(r);return}
- hs.classList.add('hide');ph.style.transformOrigin=(p[0]*100)+'% '+(p[1]*100)+'%';ph.style.transition='transform 1s cubic-bezier(.55,0,.25,1),filter 1s';
- requestAnimationFrame(()=>{ph.style.transform='scale(3.4)';ph.style.filter='brightness(1.15) blur(1.5px)'});dived=true;
- setTimeout(()=>{rm.classList.add('dive');openR(r)},780)}
-function undive(){if(!dived)return;dived=false;const ph=document.querySelector('#d3 .ph');ph.style.transition='transform .9s cubic-bezier(.3,0,.2,1),filter .9s';ph.style.transform='';ph.style.filter='';setTimeout(()=>hs.classList.remove('hide'),850)}
-function closeR(){rm.classList.remove('on','dive');document.body.style.overflow='';clearInterval(auto);undive();if(last)last.focus()}
-rm.querySelector('.x').onclick=closeR;rm.onclick=e=>{if(e.target===rm)closeR()};document.getElementById('rmB').onclick=()=>closeR();
+ clearInterval(auto);if(r[3])auto=setInterval(()=>{if(!drag){px-=.6;pv.style.backgroundPositionX=px+'px'}},16)}
+function closeR(){rm.classList.remove('on','dive');document.body.style.overflow='';clearInterval(auto);if(flying){flying=false;if(H3)H3.show(fl)}if(last)last.focus()}
+rm.querySelector('.x').onclick=closeR;rm.onclick=e=>{if(e.target===rm)closeR()};$('rmB').onclick=()=>closeR();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&rm.classList.contains('on'))closeR()});
 pv.addEventListener('pointerdown',e=>{if(pv.classList.contains('img'))return;drag={x:e.clientX,p:px};pv.classList.add('drag');pv.setPointerCapture(e.pointerId)});
 pv.addEventListener('pointermove',e=>{if(!drag)return;px=drag.p+(e.clientX-drag.x);pv.style.backgroundPositionX=px+'px'});
 pv.addEventListener('pointerup',()=>{drag=null;pv.classList.remove('drag')});
-legend();photoDots();
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();['a/d3_up1.mp4','a/d3_up2.mp4','a/d3_e1_d.webp','a/d3_e2_d.webp'].forEach(u=>fetch(u).catch(()=>{}))}},{rootMargin:'600px'}).observe(sec);
+new IntersectionObserver(es=>{const on=es[0].isIntersecting;if(MN3D.owner==='d3'&&H3){on&&live?H3.resume():H3.pause()}},{rootMargin:'100px'}).observe(sec);
+legend();sun();
+
+/* house opens on scroll */
+const xp=$('xp'),xc=$('xc'),sts=xp.querySelectorAll('.st'),bars=xp.querySelectorAll('.prog i');let xH=null,xOn=false,xst=-1,raf=0;
+const FOC=[null,'roof','etazh2','etazh1','cokol'];
+async function xInit(){const H=await MN3D.get();xH=H;const l=$('xld');if(l)l.remove();return H}
+function xUpd(){raf=0;if(!xH||MN3D.owner!=='xp')return;const r=xp.getBoundingClientRect(),tot=xp.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));
+ const st=Math.min(4,Math.floor(p*5*0.999));if(st!==xst){xst=st;sts.forEach((e,i)=>e.classList.toggle('on',i===st));bars.forEach((e,i)=>e.classList.toggle('on',i<=st))}
+ const ex=Math.min(1,Math.max(0,(p-0.1)/0.25)),ease=ex<.5?2*ex*ex:1-Math.pow(-2*ex+2,2)/2;
+ const foc=st===0?null:FOC[st];xH.setExplode(ease,foc);
+ const az=3.75-p*1.1,el=0.55+0.15*ease,ty=[3,9,7.5,4,0.5][st],dist=(innerWidth<600?72:50)+ease*14;
+ xH.orbit(az,el,dist,[0,(xH._ty=(xH._ty==null?ty:xH._ty+(ty-xH._ty)*0.12)),0]);const c=xH.camera,W=xc.clientWidth,Hh=xc.clientHeight;if(W>900)c.setViewOffset(W,Hh,-W*0.16,0,W,Hh);else c.setViewOffset(W,Hh,0,Hh*0.16,W,Hh);
+ if(Math.abs(xH._ty-ty)>0.02)raf=requestAnimationFrame(xUpd)}
+addEventListener('scroll',()=>{if(xOn&&!raf)raf=requestAnimationFrame(xUpd)},{passive:true});
+new IntersectionObserver(async es=>{xOn=es[0].isIntersecting;if(xOn){const H=await xInit();if(!xOn)return;MN3D.owner='xp';if(MN3D.box.parentNode!==xc)xc.appendChild(MN3D.box);H.mount(MN3D.box);H.setSun(5,17);H.resume();xUpd()}else if(MN3D.owner==='xp'&&xH){xH.pause();xH.camera.clearViewOffset();MN3D.owner=null}},{rootMargin:'200px'}).observe(xp);
 })();
 </script>
 
@@ -604,7 +687,7 @@ set('b')})();
  {t:'Весной у дома цветёт яблоня, вдоль фасада зеленеет бересклет в белой гальке.',m:[['v','sz_vesna','Март 2026'],['i','sz_vesna2','Март 2026'],['i','sz_vesna3','Апрель 2026']],a:['Цветущая яблоня перед фасадом дома','Яблоня в цвету и фасад','Бересклет вдоль фасада в белой гальке']},
  {t:'Летом бассейн полный, сад в цвету, вечером включается подсветка.',m:[['i','sz_leto1','Июль 2026'],['i','sz_leto2','Июль 2026'],['i','sz_leto3','Июнь 2026']],a:['Бассейн и сад летом','Бассейн у решётчатой стены павильона','Бассейн с подсветкой вечером']},
  {t:'Осенью солнечные дни и тёплый вечерний свет на террасе.',m:[['i','sz_osen1','Сентябрь 2025'],['i','sz_osen2','Сентябрь 2026'],['i','sz_osen3','Ноябрь 2025']],a:['Фасад со ставнями в солнечный день','Фасад дома осенью','Терраса вечером']},
- {t:'Зимой снег бывает редко, по вечерам работает подсветка фасада.',m:[['i','sz_zima1','Декабрь 2025'],['i','sz_zima2','Декабрь 2025'],['i','sz_zima3','Декабрь 2025']],a:['Снег во дворе у калитки','Фасад с подсветкой зимним вечером','Закат у бассейна зимой']}];
+ {t:'Зимой снег бывает редко. Под Новый год вдоль балкона второго этажа висит гирлянда.',m:[['i','sz_zima1','Декабрь 2025'],['i','sz_zima2','Декабрь 2025'],['i','sz_zima3','Декабрь 2025']],a:['Снег во дворе у калитки','Гирлянда по всему балкону второго этажа, идёт снег','Снег на ступенях у парковки']}];
 const g=document.getElementById('sgrid'),tx=document.getElementById('stext'),tabs=document.querySelectorAll('#stabs button');let cur=-1,seen=false;
 function show(i){if(i===cur)return;cur=i;tabs.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
  const s=S[i];g.innerHTML='';s.m.forEach((m,k)=>{const f=document.createElement('figure');
@@ -744,14 +827,13 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* data */
-const rooms=[['w_holl','Холл: шахматный пол, лестница на второй этаж','Холл и лестница'],['w_arka','Арка из холла в гостиную и столовую','Арка в гостиную'],['w_gostinaya','Гостиная: кресла, диван и хрустальная люстра','Гостиная'],['w_stolovaya','Стол на восемь персон у панорамных окон, арка в холл','Столовая у панорамных окон'],['w_kaminnaya','Каминная: биокамин в углу, шторы до пола, паркет ёлкой','Каминная'],['w_kamin','Биокамин в стене с вертикальными рейками','Биокамин'],['w_kuhnya','Кухня: фасады шалфейного цвета, римская штора туаль-де-жуи','Кухня'],['w_lestnica2','Холл второго этажа с хрустальной люстрой','Холл второго этажа'],['w_master','Хозяйская спальня: изголовье в нише с зеркалами, люстра','Хозяйская спальня'],['w_vanna','Ванная с отдельностоящей ванной','Ванная при хозяйской спальне'],['w_garderob','Гардеробная с подсветкой полок и паркетом ёлкой','Гардеробная'],['w_kabinet','Кабинет: письменный стол, ковёр, настольная лампа','Кабинет'],['w_spalnya2','Спальня с выходом на балкон','Спальня'],['w_spalnya3','Спальня: панели на стенах, паркет ёлкой','Спальня'],['w_dush','Душевая с изумрудной мозаикой и латунной фурнитурой','Душевая на втором этаже'],['w_sauna','Сауна с подсветкой полков','Сауна в цоколе'],['w_otdyh','Комната отдыха в цоколе','Комната отдыха'],['w_terrasa','Крытая терраса первого этажа с колоннами','Терраса'],['w_sad','Ступени и клумбы с бересклетом у парковки','Сад']];
+const rooms=[['w_holl','Холл: шахматный пол, лестница на второй этаж','Холл и лестница'],['w_arka','Арка из холла в гостиную и столовую','Арка в гостиную'],['w_gostinaya','Гостиная: кресла, диван и хрустальная люстра','Гостиная'],['w_stolovaya','Стол на восемь персон у панорамных окон, арка в холл','Столовая у панорамных окон'],['w_kaminnaya','Каминная: биокамин в углу, шторы до пола, паркет ёлкой','Каминная'],['w_kamin','Биокамин в стене с вертикальными рейками','Биокамин'],['w_kuhnya','Кухня: фасады шалфейного цвета, римская штора туаль-де-жуи','Кухня'],['w_lestnica2','Холл второго этажа с хрустальной люстрой','Холл второго этажа'],['w_master','Хозяйская спальня: изголовье в нише с зеркалами, люстра','Хозяйская спальня'],['w_vanna','Ванная: раковина под зеркалом в латунной раме, в отражении ванна у французского окна','Ванная при хозяйской спальне'],['w_vanna_dush','Душевая хозяйской ванной: латунная лейка и стеклянная перегородка','Душевая хозяйской ванной'],['w_garderob','Гардеробная с подсветкой полок и паркетом ёлкой','Гардеробная'],['w_kabinet','Кабинет: письменный стол с кожаным бюваром, шторы до пола, ковёр','Кабинет'],['w_spalnya2','Спальня с выходом на балкон','Спальня'],['w_spalnya3','Спальня: панели на стенах, паркет ёлкой','Спальня'],['w_dush','Душевая с изумрудной мозаикой и латунной фурнитурой','Душевая на втором этаже'],['w_sauna','Сауна с подсветкой полков','Сауна в цоколе'],['w_otdyh','Комната отдыха в цоколе','Комната отдыха'],['w_terrasa','Крытая терраса первого этажа с колоннами','Терраса'],['w_sad','Сад в июле: цветущий олеандр, лавровишня и олива у бассейна','Сад']];
 const vids=[['v_vhod','Вход в дом: двери, холл и лестница','Вход'],['v_gostinaya','Проход по гостиной к столовой','Гостиная'],['v_kuhnya','Кухня: окно в сад, рабочая зона','Кухня'],['v_vanna','Ванная при хозяйской спальне','Ванная'],['v_sauna','Сауна в цоколе','Сауна'],['v_fasad','Подход к дому по дорожке из плит','Фасад']];
 const floors=[
  {id:'g',label:'Цоколь',img:'cokol',title:'Цоколь',text:'Комната отдыха с выходом на улицу, сауна с душем и туалетом. Котельная с котлами дома и бассейна, инженерная со скважиной, баками и щитом.',rooms:[['Комната отдыха','15,2 м²'],['Котельная','9,5 м²'],['Инженерная','7,6 м²'],['Сауна','7,6 м²'],['Тамбур','5,6 м²'],['Туалет и душ','2,2 м²']]},
  {id:'1',label:'1 этаж',img:'etazh1',title:'Первый этаж · 107,4 м²',text:'Гостиная с диванной зоной и столом на восемь персон у дверей на террасу. Кухня с круглым столом у окна, каминная с биокамином. Терраса выходит к бассейну.',rooms:[['Гостиная','51,3 м²'],['Кухня','17,9 м²'],['Каминная','14,0 м²'],['Холл','11,6 м²'],['Санузел','6,0 м²'],['Терраса','25,6 м²']]},
  {id:'2',label:'2 этаж',img:'etazh2',title:'Второй этаж · 96,6 м²',text:'Хозяйская спальня с гардеробной и ванной, кабинет с выходом на террасу, две спальни, одна с балконом.',rooms:[['Хозяйская спальня','14,9 м²'],['Спальня с балконом','17,6 м²'],['Спальня','14,0 м²'],['Кабинет','16,1 м²'],['Гардероб','8,2 м²'],['Санузлы','8,9 + 5,1 м²'],['Терраса','18,4 м²']]},
- {id:'s',label:'Участок',img:'genplan',title:'Участок · 5,2 сотки',text:'Дом, бассейн 3,5 × 5,5 м, площадка у бассейна, парковка на 2 машины с приводами ворот и зарядкой электромобиля, на её крыше терраса. Сад с автополивом.',rooms:[]},
- {id:'3',label:'3D-сборка',img:'sborka',title:'Дом собирается на чертеже',text:'Участок поднимается из генплана, затем по очереди встают цоколь, этажи и кровля.',rooms:[]}];
+ {id:'s',label:'Участок',img:'genplan',title:'Участок · 5,2 сотки',text:'Дом, бассейн 3,5 × 5,5 м, площадка у бассейна, парковка на 2 машины с приводами ворот и зарядкой электромобиля, на её крыше терраса. Сад с автополивом.',rooms:[]}];
 const panos=[['pano_1719','Гостиная',3353,0],['pano_1521','Кухня',4595,0],['pano_1520','Каминная',4264,0],['pano_1973','Хозяйская спальня и ванная',5267,0],['pano_1915','Кабинет',4222,0],['pano_1834','Спальня с балконом',5830,1],['pano_1795','Гостевая спальня',4318,0],['pano_2161','Сауна',4817,0]];
 const acc=[
  ['Отопление и горячая вода','Два газовых котла: напольный Ferroli Pegasus D отапливает дом, настенный Kotitonttu серии Toivo греет бассейн. Три контура на насосных группах STOUT, циркуляционные насосы Grundfos и ESPA, водяной тёплый пол на всех уровнях, конвекторы в полу у остекления, бойлер горячей воды с рециркуляцией.',[['Котёл дома','Ferroli Pegasus D'],['Котёл бассейна','Kotitonttu Toivo'],['Насосы','STOUT · Grundfos · ESPA']],'e_kotelnaya','Котельная: котлы, насосные группы, расширительный бак'],
@@ -852,7 +934,7 @@ lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')$('.p',lb).click();if(e.key==='ArrowRight')$('.n',lb).click()});
 
 }
-addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('#hero img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')}),600));
+addEventListener('load',()=>setTimeout(()=>{document.querySelectorAll('#hero source[data-srcset]').forEach(e=>{e.srcset=e.dataset.srcset;e.removeAttribute('data-srcset')});document.querySelectorAll('#hero img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})},600));
 {const po=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;v.poster=v.dataset.poster;v.removeAttribute('data-poster');po.unobserve(v)}),{rootMargin:'700px'});
  const scan=()=>document.querySelectorAll('video[data-poster]').forEach(v=>po.observe(v));scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});}
 </script>
