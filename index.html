@@ -206,7 +206,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #d3 .legend button:hover{color:#EDE7DC}
 #d3 .note{color:#8E979A;margin-top:14px}
 #rm{position:fixed;inset:0;z-index:60;background:rgba(15,19,21,.9);display:none;align-items:center;justify-content:center;padding:20px}
-#rm.on{display:flex}
+#rm.on{display:flex}#rm.dive.on{animation:rmIn .5s ease both}#rm.dive.on .box{animation:rmBox .6s cubic-bezier(.2,.7,.2,1) both}@keyframes rmIn{from{background:rgba(15,19,21,0)}}@keyframes rmBox{from{opacity:0;transform:scale(.94)}}
 #rm .box{background:var(--bg);width:min(1100px,100%);max-height:100%;overflow:auto;position:relative}
 #rm .pv{height:clamp(300px,58vh,640px);background:#D9D0C2 center/auto 100% repeat-x;cursor:grab;touch-action:pan-y}
 #rm .pv.img{background-size:cover;background-repeat:no-repeat;cursor:default}
@@ -219,7 +219,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </style>
 <section id="d3" class="dark sec"><div class="wrap">
 <div class="shead rv"><div><p class="over">Дом в 3D</p><h2 class="h2" style="margin:0">Выберите этаж</h2></div>
-<div class="tabs" id="d3mode" role="group" aria-label="Режим просмотра"><button class="on" data-m="photo">Фото</button><button data-m="model">3D-модель</button></div></div>
+<div class="tabs" id="d3mode" role="group" aria-label="Режим просмотра" hidden style="display:none"><button class="on" data-m="photo">Фото</button><button data-m="model">3D-модель</button></div></div>
 <div class="stage rv" id="d3stage">
  <div class="ph"><img id="d3d" alt="Дом Maison Nuages, визуализация" src="a/d3_all_d.webp" loading="lazy" decoding="async"><img id="d3n" alt="" src="a/d3_all_n.webp" style="opacity:0" loading="lazy" decoding="async"><video id="d3v" muted playsinline preload="none" aria-hidden="true"></video></div>
  <div id="m3" aria-label="Интерактивная 3D-модель дома: вращайте мышью или пальцем"></div>
@@ -248,15 +248,15 @@ const sec=document.getElementById('d3'),dI=document.getElementById('d3d'),nI=doc
 let mode='photo',fl='all',busy=false,H3=null,mSpots=[];
 const t=()=>tR.value/100;
 function list(){return R[fl]||[]}
-function legend(){lg.innerHTML='';list().forEach((r,i)=>{const li=document.createElement('li');li.innerHTML='<button><b>'+(i+1)+'</b>'+r[0]+' · '+r[1]+'</button>';li.firstChild.onclick=()=>openR(r);lg.appendChild(li)})}
+function legend(){lg.innerHTML='';list().forEach((r,i)=>{const li=document.createElement('li');li.innerHTML='<button><b>'+(i+1)+'</b>'+r[0]+' · '+r[1]+'</button>';li.firstChild.onclick=()=>dive(r,fl!=='all'&&mode==='photo'?[r[2],r[3]]:null);lg.appendChild(li)})}
 function dots(pos){ // pos: [[x,y],...] в долях, по индексу list()
- hs.innerHTML='';list().forEach((r,i)=>{const p=pos[i];if(!p)return;const b=document.createElement('button');b.className='hs';b.style.left=p[0]*100+'%';b.style.top=p[1]*100+'%';b.innerHTML=(i+1)+'<span>'+r[0]+' · '+r[1]+'</span>';b.setAttribute('aria-label',r[0]+', '+r[1]+': открыть');b.onclick=()=>openR(r);hs.appendChild(b)})}
+ hs.innerHTML='';list().forEach((r,i)=>{const p=pos[i];if(!p)return;const b=document.createElement('button');b.className='hs';b.style.left=p[0]*100+'%';b.style.top=p[1]*100+'%';b.innerHTML=(i+1)+'<span>'+r[0]+' · '+r[1]+'</span>';b.setAttribute('aria-label',r[0]+', '+r[1]+': открыть');b.onclick=()=>dive(r,p);hs.appendChild(b)})}
 function photoDots(){dots(fl==='all'?[]:list().map(r=>[r[2],r[3]]))}
 function setImgs(k){const p=PH[k];dI.src='a/d3_'+p+'_d.webp';nI.src='a/d3_'+p+'_n.webp';nI.style.opacity=t()}
 function play(src){return new Promise(res=>{vid.src=src;vid.currentTime=0;let done=false;const end=()=>{if(done)return;done=true;res()};vid.onended=end;vid.onerror=end;setTimeout(end,9000);vid.play().then(()=>vid.classList.add('on')).catch(end)})}
 async function goPhoto(k){
  if(busy||k===fl)return;busy=true;hs.classList.add('hide');
- if(k==='cokol'||fl==='cokol'){const ph=document.querySelector('#d3 .ph');ph.style.transition='opacity .35s';ph.style.opacity=0;await new Promise(r=>setTimeout(r,360));setImgs(k);await new Promise(r=>{dI.complete?r():dI.onload=r;setTimeout(r,1500)});ph.style.opacity=1;fl=k;legend();photoDots();hs.classList.remove('hide');busy=false;return}
+ if(true){/* video transitions off until re-rendered */const ph=document.querySelector('#d3 .ph');ph.style.transition='opacity .35s';ph.style.opacity=0;await new Promise(r=>setTimeout(r,360));setImgs(k);await new Promise(r=>{dI.complete?r():dI.onload=r;setTimeout(r,1500)});ph.style.opacity=1;fl=k;legend();photoDots();hs.classList.remove('hide');busy=false;return}
  const a=ORD.indexOf(fl),b=ORD.indexOf(k),st=a<b?1:-1;
  for(let i=a;i!==b;i+=st){const from=ORD[i],to=ORD[i+st],c=CLIP[from+'>'+to];
   if(c&&t()<.5&&!matchMedia('(prefers-reduced-motion: reduce)').matches){await play(c);setImgs(to);await new Promise(r=>setTimeout(r,60));vid.classList.remove('on')}
@@ -287,7 +287,14 @@ function openR(r){last=document.activeElement;document.getElementById('rmT').tex
  pv.className='pv'+(r[5]?'':' img');pv.style.backgroundImage='url(a/'+r[4]+'.webp)';pv.style.backgroundPosition=r[5]?'0 0':'center';pv.setAttribute('aria-label',r[0]);px=0;
  rm.classList.add('on');document.body.style.overflow='hidden';rm.querySelector('.x').focus();
  clearInterval(auto);if(r[5])auto=setInterval(()=>{if(!drag){px-=.6;pv.style.backgroundPositionX=px+'px'}},16)}
-function closeR(){rm.classList.remove('on');document.body.style.overflow='';clearInterval(auto);if(last)last.focus()}
+let dived=false;
+function dive(r,p){const ph=document.querySelector('#d3 .ph');
+ if(!p||mode!=='photo'||matchMedia('(prefers-reduced-motion: reduce)').matches){openR(r);return}
+ hs.classList.add('hide');ph.style.transformOrigin=(p[0]*100)+'% '+(p[1]*100)+'%';ph.style.transition='transform 1s cubic-bezier(.55,0,.25,1),filter 1s';
+ requestAnimationFrame(()=>{ph.style.transform='scale(3.4)';ph.style.filter='brightness(1.15) blur(1.5px)'});dived=true;
+ setTimeout(()=>{rm.classList.add('dive');openR(r)},780)}
+function undive(){if(!dived)return;dived=false;const ph=document.querySelector('#d3 .ph');ph.style.transition='transform .9s cubic-bezier(.3,0,.2,1),filter .9s';ph.style.transform='';ph.style.filter='';setTimeout(()=>hs.classList.remove('hide'),850)}
+function closeR(){rm.classList.remove('on','dive');document.body.style.overflow='';clearInterval(auto);undive();if(last)last.focus()}
 rm.querySelector('.x').onclick=closeR;rm.onclick=e=>{if(e.target===rm)closeR()};document.getElementById('rmB').onclick=()=>closeR();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&rm.classList.contains('on'))closeR()});
 pv.addEventListener('pointerdown',e=>{if(pv.classList.contains('img'))return;drag={x:e.clientX,p:px};pv.classList.add('drag');pv.setPointerCapture(e.pointerId)});
@@ -573,6 +580,41 @@ set('b')})();
 <div class="pics" id="sitePics"></div>
 <figure style="margin:28px 0 0"><img src="a/bassein.webp" alt="Бассейн 3,5 × 5,5 м в светлом камне летом" loading="lazy" style="width:100%;height:420px;object-fit:cover;cursor:zoom-in"><figcaption class="note" style="margin-top:10px">Бассейн 3,5 × 5,5 м, глубина 1,5 м, с подогревом. Фото летом; зимой вода спущена.</figcaption></figure>
 </div></div></section>
+
+<style>
+#seasons .stabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+#seasons .stabs button{all:unset;cursor:pointer;font:500 15px Manrope,sans-serif;padding:10px 18px;border:1px solid var(--line)}
+#seasons .stabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#seasons .sgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:22px}
+#seasons .sgrid figure{margin:0;position:relative;overflow:hidden;background:#E6E0D6}
+#seasons .sgrid img,#seasons .sgrid video{width:100%;height:clamp(360px,46vw,600px);object-fit:cover;display:block;cursor:zoom-in;transition:opacity .5s}
+#seasons .sgrid figure:not(:first-child) img{height:clamp(360px,46vw,600px)}
+#seasons .sgrid figcaption{position:absolute;left:12px;bottom:10px;font:500 12px Manrope,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#seasons .stext{max-width:720px;margin-top:18px;color:#4A5357}
+@media(max-width:900px){#seasons .sgrid{grid-template-columns:1fr 1fr}#seasons .sgrid figure:first-child{grid-column:1/-1}#seasons .sgrid img,#seasons .sgrid video{height:300px}#seasons .sgrid figure:first-child img,#seasons .sgrid figure:first-child video{height:460px}}
+</style>
+<section id="seasons" class="sec" style="padding-top:0"><div class="wrap">
+<div class="rv"><p class="over">Круглый год</p><h2 class="h2">Дом в каждом сезоне</h2><p class="stext" style="margin-top:0">Фото и видео владельцев за год жизни в доме, без постановки.</p></div>
+<div class="stabs rv" id="stabs" role="tablist"><button class="on" data-s="0" role="tab">Весна</button><button data-s="1" role="tab">Лето</button><button data-s="2" role="tab">Осень</button><button data-s="3" role="tab">Зима</button></div>
+<div class="sgrid rv" id="sgrid"></div>
+<p class="stext rv" id="stext"></p>
+</div></section>
+<script>
+(()=>{const S=[
+ {t:'Весной у дома цветёт яблоня, вдоль фасада зеленеет бересклет в белой гальке.',m:[['v','sz_vesna','Март 2026'],['i','sz_vesna2','Март 2026'],['i','sz_vesna3','Апрель 2026']],a:['Цветущая яблоня перед фасадом дома','Яблоня в цвету и фасад','Бересклет вдоль фасада в белой гальке']},
+ {t:'Летом бассейн полный, сад в цвету, вечером включается подсветка.',m:[['i','sz_leto1','Июль 2026'],['i','sz_leto2','Июль 2026'],['i','sz_leto3','Июнь 2026']],a:['Бассейн и сад летом','Бассейн у решётчатой стены павильона','Бассейн с подсветкой вечером']},
+ {t:'Осенью солнечные дни и тёплый вечерний свет на террасе.',m:[['i','sz_osen1','Сентябрь 2025'],['i','sz_osen2','Сентябрь 2026'],['i','sz_osen3','Ноябрь 2025']],a:['Фасад со ставнями в солнечный день','Фасад дома осенью','Терраса вечером']},
+ {t:'Зимой снег бывает редко, по вечерам работает подсветка фасада.',m:[['i','sz_zima1','Декабрь 2025'],['i','sz_zima2','Декабрь 2025'],['i','sz_zima3','Декабрь 2025']],a:['Снег во дворе у калитки','Фасад с подсветкой зимним вечером','Закат у бассейна зимой']}];
+const g=document.getElementById('sgrid'),tx=document.getElementById('stext'),tabs=document.querySelectorAll('#stabs button');let cur=-1,seen=false;
+function show(i){if(i===cur)return;cur=i;tabs.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+ const s=S[i];g.innerHTML='';s.m.forEach((m,k)=>{const f=document.createElement('figure');
+  if(m[0]==='v'){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster='a/'+m[1]+'_poster.webp';v.src='a/'+m[1]+'.mp4';v.setAttribute('aria-label',s.a[k]);f.appendChild(v);if(seen)v.play().catch(()=>{})}
+  else{const im=document.createElement('img');im.src='a/'+m[1]+'.webp';im.alt=s.a[k];im.loading='lazy';im.decoding='async';im.dataset.lb='season';f.appendChild(im)}
+  const c=document.createElement('figcaption');c.textContent=m[2];f.appendChild(c);g.appendChild(f)});tx.textContent=s.t;if(window.bindLb)bindLb()}
+tabs.forEach((b,k)=>b.onclick=()=>show(k));show(0);
+new IntersectionObserver(es=>{es.forEach(e=>{seen=e.isIntersecting;const v=g.querySelector('video');if(v){if(seen)v.play().catch(()=>{});else v.pause()}})},{threshold:.25}).observe(g);
+})();
+</script>
 
 <style>
 .views{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:36px}
