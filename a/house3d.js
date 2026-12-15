@@ -17,7 +17,7 @@ window.House3D = function (el0, M, opts) {
   renderer.outputEncoding = T.sRGBEncoding; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   renderer.physicallyCorrectLights = false;
   el.appendChild(renderer.domElement);
-  renderer.domElement.style.touchAction = 'none';
+  renderer.domElement.style.touchAction = 'pan-y';
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(32, W() / H(), 0.1, 400);
   const controls = new T.OrbitControls(camera, renderer.domElement);
@@ -381,8 +381,10 @@ window.House3D = function (el0, M, opts) {
         const gl = new T.Mesh(new T.BoxGeometry(0.015, 1, Dm), M_SGLASS); gl.scale.y = 0.95; gl.position.set(Wm / 2, 0, 0);
         const L = Math.hypot(Dm, it.rise || 3.9), ang_ = Math.atan2(it.rise || 3.9, Dm);
         const rail = new T.Mesh(new T.BoxGeometry(0.02, 0.9, L), M_SGLASS); rail.position.set(Wm / 2, (it.rise || 3.9) / 2 + 0.45, 0); rail.rotation.x = -ang_; g.add(rail);
-        const hr = new T.Mesh(new T.CylinderGeometry(0.025, 0.025, L, 10), M_BRASS); hr.rotation.x = Math.PI / 2 - ang_; hr.position.set(Wm / 2, (it.rise || 3.9) / 2 + 0.92, 0); g.add(hr);
+        const hr = new T.Mesh(new T.CylinderGeometry(0.03, 0.03, L, 10), mat('#c9a878', { roughness: 0.5 })); hr.rotation.x = Math.PI / 2 - ang_; hr.position.set(Wm / 2, (it.rise || 3.9) / 2 + 0.92, 0); g.add(hr);
         break }
+      case 'landing': { const sm = new T.MeshStandardMaterial({ map: stone, roughness: 0.5 }); bx(g, Wm, 0.22, Dm, sm, 0, -0.22, 0); break }
+      case 'grail': { const L = Math.max(Wm, Dm), along = Wm >= Dm; const gp = bx(g, along ? L : 0.015, 0.95, along ? 0.015 : L, M_SGLASS, 0, 0.05, 0, false); const hr = bx(g, along ? L : 0.06, 0.05, along ? 0.06 : L, mat('#c9a878', { roughness: 0.5 }), 0, 1.0, 0); break }
       case 'podium': { const m = new T.MeshStandardMaterial({ map: stone, roughness: 0.6 }); bx(g, Wm, it.h, Dm, m, 0, 0, 0); break }
       case 'rug': { const m = it.tex ? new T.MeshStandardMaterial({ map: img(it.tex), roughness: 1 }) : fab(it.col); bx(g, Wm, 0.012, Dm, m, 0, 0.002, 0, false); break }
       case 'rrug': { const m = new T.Mesh(new T.CylinderGeometry(it.r / 1000, it.r / 1000, it.fluffy ? 0.03 : 0.012, 48), fab(it.col)); m.position.y = 0.015; m.receiveShadow = true; g.add(m); break }
@@ -457,8 +459,10 @@ window.House3D = function (el0, M, opts) {
   const M_LAT = new T.MeshStandardMaterial({ map: latt, roughness: 0.8 });
   site.add(boxAt(P[0], P[3] - 200, pw, 200, 0, 2.7, M_WALL));                       // street side
   [[0.06, 0.45], [0.53, 0.45]].forEach(q => site.add(boxAt(P[0] + pw * q[0], P[3] + 5, pw * q[1] - 120, 30, 0.05, 2.3, mat('#d8ccb6', { roughness: 0.6 }), false)));
-  site.add(boxAt(P[0], P[1], 200, pd, 0, 2.7, M_LAT));                                 // lattice toward the pool
-  site.add(boxAt(P[2] - 200, P[1], 200, pd, 0, 2.7, M_WALL));
+  const latM = (len) => { const t = latt.clone(); t.needsUpdate = true; t.repeat.set(len / 600, 2.7 / 0.6); return new T.MeshStandardMaterial({ map: t, roughness: 0.8 }) };
+  site.add(boxAt(P[0], P[1], pw, 200, 0, 2.7, latM(pw)));                               // lattice toward the pool (south)
+  site.add(boxAt(P[2] - 200, P[1], 200, pd, 0, 2.7, latM(pd)));                         // lattice toward the yard and gate path (east)
+  site.add(boxAt(P[0], P[1], 200, pd, 0, 2.7, M_WALL));                                 // solid along the west fence
   [[P[0], P[1], pw, 150], [P[0], P[3] - 150, pw, 150], [P[0], P[1], 150, pd], [P[2] - 150, P[1], 150, pd]].forEach(f => site.add(boxAt(f[0], f[1], f[2], f[3], 2.82, 0.9, M_WALL)));
   const P0 = S.plot; [[P0[0], P0[1], P0[2] - P0[0], 200], [P0[0], P0[3] - 200, P0[2] - P0[0], 200], [P0[0], P0[1], 200, P0[3] - P0[1]], [P0[2] - 200, P0[1], 200, P0[3] - P0[1]]].forEach(f => site.add(boxAt(f[0], f[1], f[2], f[3], 0, 1.9, M_WALL)));
   // cypresses along the east fence, laurel hedge, garden bed at the gate
@@ -479,7 +483,7 @@ window.House3D = function (el0, M, opts) {
   const pip = (pt, ring) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if (((a[1] > pt[1]) !== (b[1] > pt[1])) && (pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0])) c = !c } return c };
   ['cokol', 'etazh1', 'etazh2'].forEach(k => {
     const F = M[k], y0 = LV[k], g = new T.Group(); g.userData.base = y0; levels[k] = g; scene.add(g);
-    const slab = k === 'etazh1' ? M.etazh2.enc : F.enc;
+    const slab = k === 'etazh1' ? M.etazh2.enc : (F.encF || F.enc);
     g.add(prism(slab, y0 - SL, SL, [M_SLAB, M_SLAB]));
     const footM = new T.MeshStandardMaterial({ map: stone, roughness: 0.6 }); F.foot.forEach(p => g.add(prism(p, y0 - 0.02, 0.02, [footM, M_SLAB], false)));
     F.rooms.forEach(r => { const fm = new T.MeshStandardMaterial({ map: FLOOR[r.mat] || stone, roughness: r.mat === 'tile' || r.mat === 'chess' ? 0.3 : r.mat === 'parquet' ? 0.6 : 0.7 }); g.add(prism(r.poly, y0, 0.015, [fm, fm], false)) });
@@ -504,7 +508,7 @@ window.House3D = function (el0, M, opts) {
       if (!w.noshut && w.inn !== 'N' && len <= 1.75) [-1, 1].forEach(sd => { const sh = bx(wgp, len / 2, 2.55, 0.035, M_SHUT, sd * (len * 0.75 + 0.06), 0.05, -thk / 2 - 0.03); });
       if (w.cur || w.blind) { const cg = new T.Group(); cg.position.z = thk / 2 + 0.12; wgp.add(cg); curtains(cg, len, 3.05, w.cur, w.blind) }
     });
-    (F.f3 || []).forEach(it => it.k === 'stair' ? wg.add(place(F, 0, it)) : g.add(place(F, y0, it)));
+    (F.f3 || []).forEach(it => it.k === 'stair' || it.k === 'landing' ? wg.add(place(F, 0, it)) : g.add(place(F, y0, it)));
     if (!F.f3) legacyFurn(F, y0, g);
     if (k === 'etazh2' && M.terrace2) {
       const tr = M.terrace2, sb = tr.slab, rl = tr.rail, tm = new T.MeshStandardMaterial({ map: ptile, roughness: 0.45 });
@@ -613,7 +617,7 @@ window.House3D = function (el0, M, opts) {
     tg.forEach(t => { const g = levels[t.n]; st.lv[t.n] = { y: g.position.y, op: g.userData.op == null ? 1 : g.userData.op, ty: t.lift, top: t.op, c: g.userData.walls ? g.userData.walls.scale.y : 1, tc: t.cut } });
     site.visible = k !== 'cokol'; walk.visible = true;
     anim = { t0: performance.now(), dur: instant ? 1 : 1400, st, v };
-    controls.minDistance = k === 'all' || k === 'sw' ? 12 : 5;
+    controls.minDistance = k === 'all' || k === 'sw' ? 14 : 5; controls.maxPolarAngle = k === 'all' || k === 'sw' ? 1.42 : 1.25;
   }
   function setOp(g, op) {
     g.userData.op = op; g.visible = op > 0.01;

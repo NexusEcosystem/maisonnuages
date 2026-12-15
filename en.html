@@ -64,7 +64,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #hero{position:relative;height:380vh;background:#1b2226}
 #hero .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 #hero .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-#hero .sl.on{opacity:1}#hero .sl picture{display:contents}
+#hero .sl.on{opacity:1}#hero .sl.pt img.bgb{filter:blur(26px) brightness(.5);transform:scale(1.15)!important}#hero .sl.pt img.fg{object-fit:contain;object-position:88% 100%;padding-top:72px;box-sizing:border-box}@media(max-aspect-ratio:4/5){#hero .sl.pt img.fg{object-fit:cover;object-position:center;padding-top:0}#hero .sl.pt img.bgb{display:none}}
 #hero .sl img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 9s ease-out}
 #hero .sl.on img{transform:scale(1)}
 #hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,19,22,.72),rgba(14,19,22,.35) 50%,rgba(14,19,22,.08)),linear-gradient(180deg,rgba(14,19,22,.5),rgba(14,19,22,0) 28%,rgba(14,19,22,.55))}
@@ -90,7 +90,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="sl on"><img src="a/h_fasad.webp" alt="The facade: shutters, wrought-iron balconies, double entrance doors" style="object-position:center 42%"></div>
 <div class="sl"><img data-src="a/h_more.webp" alt="View from the roof over the sea and Blue Bay" style="object-position:center 100%"></div>
 <div class="sl"><img data-src="a/h_arch.webp" alt="Facade: cornices, balcony brackets, shutters" style="object-position:center 30%"></div>
-<div class="sl"><picture><source media="(max-aspect-ratio: 4/5)" data-srcset="a/h_pokaz_m.webp"><img data-src="a/h_pokaz.webp" alt="View from the hall into the living room: columns, coffered ceiling, crystal chandeliers" style="object-position:center 60%"></picture></div>
+<div class="sl pt"><img class="bgb" data-src="a/h_pokaz_m.webp" alt=""><img class="fg" data-src="a/h_pokaz_m.webp" alt="Hall from the front door: painting above the console, crystal chandelier, staircase"></div>
 <div class="shade"></div>
 <div class="txt"><div class="wrap" style="position:relative">
 <div class="t on"><p class="k">Blue Bay · Gelendzhik</p><h1>Maison Nuages</h1><p class="d">A French villa on the Black Sea. Neoclassical facade, olive garden and a pool in pale stone.</p></div>
@@ -195,7 +195,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <style>
 #xp{position:relative;height:520vh;background:#121719;color:#EDE7DC}
 #xp .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-#xp #xc{position:absolute;inset:0}
+#xp #xc{position:absolute;inset:0;pointer-events:none}
 #xp #xc canvas{display:block;width:100%!important;height:100%!important}
 #xp .xcap{position:absolute;left:0;right:0;bottom:clamp(40px,10vh,110px);pointer-events:none}
 #xp .xcap .wrap{position:relative;min-height:220px}
@@ -216,7 +216,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 #d3 .ph img{object-fit:cover;transition:opacity .5s}
 #d3 #m3{opacity:0;transition:opacity .5s;pointer-events:none}#d3 #m3 canvas{display:block;width:100%!important;height:100%!important;cursor:grab}
 #d3.live #m3{opacity:1;pointer-events:auto}#d3.live .ph{opacity:0;pointer-events:none}
-#d3 .ph{transition:opacity .5s}
+#d3 .ph{transition:opacity .5s;cursor:grab}
 #d3 .badge{position:absolute;left:16px;top:16px;background:rgba(20,26,29,.72);color:#EDE7DC;font-size:12px;letter-spacing:.06em;padding:7px 12px;pointer-events:none;z-index:3}
 #d3 .hsl{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .3s}
 #d3 .hsl.hide{opacity:0}
@@ -274,7 +274,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  <div class="badge" id="d3badge">Visualisation</div>
  <button class="spin" id="d3spin">Rotate in 3D</button>
  <div class="hsl" id="d3hs"></div>
- <div class="tip" id="d3tip" style="opacity:0;max-width:calc(100% - 32px);white-space:normal;text-align:center">Drag to rotate · scroll wheel or two fingers to zoom</div>
+ <div class="tip" id="d3tip" style="opacity:0;max-width:calc(100% - 32px);white-space:normal;text-align:center">Drag to rotate · click and scroll, or pinch, to zoom</div>
  <div class="ptc" id="d3ptc"><span id="d3ptl"></span><label style="display:flex;align-items:center;gap:10px;flex:1">3D<input type="range" id="d3pr" min="0" max="100" value="100" aria-label="Compare: 3D model and photo">Photo</label><button id="d3pb">← Back to floor</button></div>
 </div>
 <div class="bar">
@@ -336,15 +336,20 @@ window.MN3D=window.MN3D||{};
 MN3D.get=()=>{if(loading)return loading;loading=(async()=>{if(!window.THREE)await loadJS('a/three.min.js');if(!THREE.OrbitControls)await loadJS('a/OrbitControls.js');if(!window.House3D)await loadJS('a/house3d.js');
  const M=await(await fetch('a/model.json')).json();const box=document.createElement('div');box.style.cssText='position:absolute;inset:0';$('m3').appendChild(box);
  const H=House3D(box,M,{view:'all',base:'a/3d/',month:+mS.value,hour:+hS.value,onFrame:s=>{if(MN3D.owner==='d3'){spots=s;dots()}},onInteract:()=>{tip.style.opacity=0}});
- H.pause();MN3D.H=H;MN3D.box=box;return H})();return loading};
+ H.pause();H.controls.enableZoom=false;const st=$('d3stage');st.addEventListener('pointerdown',()=>{H.controls.enableZoom=true});st.addEventListener('pointerleave',()=>{H.controls.enableZoom=false});MN3D.H=H;MN3D.box=box;return H})();return loading};
 MN3D.owner=null;
 async function ensure(){const H=await MN3D.get();H3=H;H.camera.clearViewOffset();if(MN3D.owner!=='d3'){MN3D.owner='d3';H.mount(MN3D.box.parentNode===$('m3')?MN3D.box:(()=>{$('m3').appendChild(MN3D.box);return MN3D.box})())}H.setSun(+mS.value,+hS.value);H.resume();return H}
-async function show(k){fl=k;document.querySelectorAll('#d3fl button').forEach(b=>b.classList.toggle('on',b.dataset.f===k));closePhoto(true);
+async function show(k,inst){fl=k;document.querySelectorAll('#d3fl button').forEach(b=>b.classList.toggle('on',b.dataset.f===k));closePhoto(true);
  if(k==='all'&&!live){sec.classList.remove('live');badge.textContent='Visualisation';spin.textContent='Rotate in 3D';legend();hs.innerHTML='';if(H3)H3.pause();return}
  live=true;sec.classList.add('live');badge.textContent=k==='all'?'3D model':'3D model · '+({etazh1:'Ground floor',etazh2:'First floor',cokol:'basement'})[k];spin.textContent=k==='all'?'Rendering':'Whole house';
- try{const H=await ensure();H.show(k);tip.style.opacity=1;setTimeout(()=>tip.style.opacity=0,4200)}catch(e){badge.textContent='The 3D model failed to load';sec.classList.remove('live');live=false}
+ try{const H=await ensure();H.show(k,inst);tip.style.opacity=1;setTimeout(()=>tip.style.opacity=0,4200)}catch(e){badge.textContent='The 3D model failed to load';sec.classList.remove('live');live=false}
  legend()}
 spin.onclick=()=>{if(fl==='all'){live=!live;show('all')}else{show('all')}};
+/* drag on the render: switch to the live model and hand the drag over */
+const phEl=sec.querySelector('.ph');
+phEl.addEventListener('pointerdown',async e=>{if(fl!=='all'||live||ptOn!=null)return;const x=e.clientX,y=e.clientY,id=e.pointerId,ty=e.pointerType;live=true;await show('all',true);
+ if(ty==='mouse'&&H3&&live){const c=H3.canvas;c.dispatchEvent(new PointerEvent('pointerdown',{clientX:x,clientY:y,pointerId:id,pointerType:ty,button:0,buttons:1,bubbles:true,isPrimary:true}))}});
+new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){o.disconnect();setTimeout(()=>MN3D.get().catch(()=>{}),1500)}},{rootMargin:'300px'}).observe(sec);
 document.querySelectorAll('#d3fl button').forEach(b=>b.onclick=()=>{const k=b.dataset.f;if(k==='all')live=false;show(k)});
 /* room: fly the camera in, then open the panorama */
 function go(r,i){if(!live||fl==='all'||!H3){openR(r);return}
@@ -641,10 +646,7 @@ set('b')})();
 <div class="mat" id="matGrid"></div>
 </div></section>
 
-<section id="build" class="sec" style="padding-top:0"><div class="wrap">
-<div class="rv"><p class="over">Construction</p><h2 class="h2">How it was built</h2><p class="lead">Photos of the hidden works that can no longer be seen after screed and finishing. The full archive is handed to the buyer together with the as-built documentation.</p></div>
-<div class="gal" id="buildGal" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:40px"></div>
-</div></section>
+
 
 <style>
 #site .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
@@ -827,7 +829,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* data */
-const rooms=[['w_holl','Hall: chequerboard floor, stairs to the first floor','Landing and stairs'],['w_arka','Arch from the hall into the living and dining room','Arch to the living room'],['w_gostinaya','Living room: armchairs, sofa and crystal chandelier','Living room'],['w_stolovaya','Table for eight by the floor-to-ceiling windows, arch to the hall','Dining by the floor-to-ceiling windows'],['w_kaminnaya','Fireplace room: corner bio-fireplace, floor-length curtains, herringbone parquet','Fireplace room'],['w_kamin','Bio-fireplace in a wall with vertical reeding','Bio-fireplace'],['w_kuhnya','Kitchen: sage-green fronts, toile de Jouy Roman blind','Kitchen'],['w_lestnica2','First-floor landing with a crystal chandelier','First-floor landing'],['w_master','Master bedroom: headboard in a mirrored niche, chandelier','Master bedroom'],['w_vanna','Bathroom: basin under a brass-framed mirror, the tub by the French window in the reflection','Master bathroom'],['w_vanna_dush','Master bathroom shower: brass rain head and glass screen','Master bathroom shower'],['w_garderob','Walk-in wardrobe with lit shelves and herringbone parquet','Walk-in wardrobe'],['w_kabinet','Study: writing desk with a leather blotter, floor-length curtains, rug','Study'],['w_spalnya2','Bedroom opening onto a balcony','Bedroom'],['w_spalnya3','Bedroom: panelled walls, herringbone parquet','Bedroom'],['w_dush','Shower room with emerald mosaic and brass fittings','First-floor shower room'],['w_sauna','Sauna with lit benches','Sauna on the lower ground floor'],['w_otdyh','Lounge on the lower ground floor','Lounge'],['w_terrasa','Covered ground-floor terrace with columns','Terrace'],['w_sad','Garden in July: oleander in bloom, cherry laurel and olive by the pool','Garden']];
+const rooms=[['w_holl','Hall: chequerboard floor, stairs to the first floor','Landing and stairs'],['w_arka','Arch from the hall into the living and dining room','Arch to the living room'],['w_gostinaya','Living room: armchairs, sofa and crystal chandelier','Living room'],['w_stolovaya','Table for eight by the floor-to-ceiling windows, arch to the hall','Dining by the floor-to-ceiling windows'],['w_kaminnaya','Fireplace room: corner bio-fireplace, floor-length curtains, herringbone parquet','Fireplace room'],['w_kamin','Bio-fireplace in a wall with vertical reeding','Bio-fireplace'],['w_kuhnya','Kitchen: sage-green fronts, toile de Jouy Roman blind','Kitchen'],['w_lestnica2','First-floor landing with a crystal chandelier','First-floor landing'],['w_master','Master bedroom: headboard in a mirrored niche, chandelier','Master bedroom'],['w_vanna','Bathroom: basin under a brass-framed mirror, the tub by the French window in the reflection','Master bathroom'],['w_vanna_dush','Master bathroom shower: brass rain head and glass screen','Master bathroom shower'],['w_garderob','Walk-in wardrobe with lit shelves and herringbone parquet','Walk-in wardrobe'],['w_kabinet','Study: writing desk with a leather blotter, floor-length curtains, rug','Study'],['w_spalnya2','Bedroom opening onto a balcony','Bedroom'],['w_spalnya3','Bedroom: panelled walls, herringbone parquet','Bedroom'],['w_dush','Shower room with emerald mosaic and brass fittings','First-floor shower room'],['w_sauna','Sauna with lit benches','Sauna on the lower ground floor'],['w_otdyh','Lounge on the lower ground floor','Lounge'],['w_terrasa','Loungers by the pool in July, the lattice wall of the pavilion behind the water','Poolside terrace'],['w_sad','Garden in July: oleander in bloom, cherry laurel and olive by the pool','Garden']];
 const vids=[['v_vhod','Entrance: doors, hall and stairs','Entrance'],['v_gostinaya','Through the living room to the dining area','Living room'],['v_kuhnya','Kitchen: garden window, work area','Kitchen'],['v_vanna','Master bathroom','Bathroom'],['v_sauna','Sauna on the lower ground floor','Sauna'],['v_fasad','Approach to the house along the paved path','Facade']];
 const floors=[
  {id:'g',label:'Lower ground',img:'cokol',title:'Lower ground',text:'Lounge with its own outdoor entrance, sauna with shower and WC. Boiler room with the house and pool boilers; plant room with the borehole equipment, tanks and switchboard.',rooms:[['Lounge','15.2 m²'],['Boiler room','9.5 m²'],['Plant room','7.6 m²'],['Sauna','7.6 m²'],['Vestibule','5.6 m²'],['WC and shower','2.2 m²']]},
@@ -844,7 +846,7 @@ const acc=[
  ['Legal status','Residential house on a private residential plot, recorded in the state register. Register extracts, design and as-built documentation are in the private section after we have met.',[['Area, official register','313.8 m²'],['Plot','520 m², residential'],['Year built','2024']],'','']];
 const eng=[['g_kotel_dom','Floor-standing Ferroli gas boiler','Ferroli house boiler'],['g_kotel_bass','Wall-hung Kotitonttu gas boiler','Kotitonttu pool boiler'],['g_stout','STOUT pump groups for three circuits','STOUT pump groups'],['g_kollektor','Underfloor heating manifold','Underfloor heating manifold'],['g_uf','Nano-Tech UV unit','UV disinfection'],['g_doz','Two pool chemical dosing stations','Dosing stations']];
 const mat=[['m_fasad','Facade','Glass-fibre-reinforced concrete decor: cornices, balcony brackets, window surrounds. Swiss Lake paint.'],['m_dveri','Windows and doors','Floor-to-ceiling Rehau windows. Bespoke solid-wood interior doors 2.7 m high with brass hardware.'],['m_plitka','Tiles and mosaic','Aparici, Spain: chequerboard floors in the hall and WC, octagonal tiles with inserts in the living room and kitchen, marble mosaic.'],['m_parket','Parquet','Greenline engineered oak, English herringbone: in the fireplace room, bedrooms, study and walk-in wardrobe.'],['m_vanna','Bathrooms','Sanitaryware and vanity units by the Italian brand Boheme, BelBagno acrylic bath, Radaway shower enclosures.'],['m_svet','Lighting','Chandeliers by the Spanish brand Crystal Lux.'],['m_tkan','Textiles','Curtains in Italian fabrics by Galleria Arben and Caro. Rugs from Egypt, Iran and Turkey.'],['m_kuhnya','Kitchen and furniture','Bespoke kitchen: floor-to-ceiling fronts, glazed cabinets. Half of the furniture in the house is also made to measure.']];
-const build=[['stroika1','Cable routes in the slab before screed'],['stroika2','Parking pavilion: wiring along the perimeter'],['stroika3','Parking roof: lighting, sockets, water, drainage'],['stroika4','Along the fence: lighting and gate drives']];
+
 const site=[['s_sverhu','The yard from the roof: olive in a planter, paths, beds'],['s_klumba','Gravel bed by the fence, from above'],['s_kalitka','Bespoke wrought-iron gate'],['s_dorozhka','Lit path along the false cypresses'],['s_leto','The pool and garden in summer'],['s_vesna','The garden in blossom in spring']];
 const dist=[['Golf club','1.3 km · 3 min'],['Beach, Blue Bay','1.7 km · 5 min'],['Gelendzhik Arena','6.6 km · 8 min'],['Gelendzhik Airport','7.2 km · 10 min'],['Belyi Mys wine town','8.4 km · 11 min'],['Yacht marina (under construction)','9.7 km · 13 min'],['Town centre and promenade','13.1 km · 17 min']];
 const city=[['Golf','The first golf course on Russia’s Black Sea coast: 18 holes, over 90 ha, sea views.'],['Airport','Flights resumed in July 2025: Moscow and other cities. 10 minutes from the house.'],['Yacht marina','Under construction on the site of the former cargo port: a harbour for 278 yachts, promenade, park and passenger terminal.'],['Belyi Mys','Russia’s first wine town: a wine museum, restaurants, over 40,000 m².'],['Gelendzhik Arena','Cultural and business centre with halls for 1,600 and 300 people, open since 2024.'],['Planetarium','Under construction next to Gelendzhik Arena since autumn 2025, opening planned for 2028.'],['Clean sea','New treatment works at Tonkiy Cape are already operating and 48 km of sewers have been built; in 2026 over 2 billion roubles were allocated to continue the work.']];
@@ -855,7 +857,7 @@ $('#rooms').innerHTML=rooms.map(r=>fig(r[0],r[1],r[2],'rooms')).join('');
 $('#vids').innerHTML=vids.map(v=>`<figure><video src="a/${v[0]}.mp4" data-poster="a/${v[0]}_poster.webp" muted loop playsinline preload="none" data-auto aria-label="${v[1]}"></video><figcaption>${v[2]}</figcaption></figure>`).join('');
 $('#engGal').innerHTML=eng.map(e=>fig(e[0],e[1],e[2],'eng')).join('');
 $('#matGrid').innerHTML=mat.map(m=>`<div><div class="ph"><img src="a/${m[0]}.webp" alt="${m[1]}: close-up" loading="lazy" data-lb="mat"></div><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('');
-$('#buildGal').innerHTML=build.map(b=>`<figure><img src="a/${b[0]}.webp" alt="${b[1]}" loading="lazy" data-lb="build" style="height:320px"><figcaption>${b[1]}</figcaption></figure>`).join('');
+
 $('#sitePics').innerHTML=site.map(s=>`<img src="a/${s[0]}.webp" alt="${s[1]}" loading="lazy" data-lb="site">`).join('');
 $('#dist').innerHTML=dist.map((d,i)=>`<tr style="transition-delay:${i*90}ms"><td>${d[0]}</td><td>${d[1]}</td></tr>`).join('');
 $('#city').innerHTML=city.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
