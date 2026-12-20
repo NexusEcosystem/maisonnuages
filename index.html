@@ -796,12 +796,12 @@ new IntersectionObserver(es=>{es.forEach(e=>{seen=e.isIntersecting;const v=g.que
 
 <style>
 #lb{position:fixed;inset:0;z-index:50;background:rgba(14,19,22,.94);display:none;align-items:center;justify-content:center}
-#lb.on{display:flex}#lb img{max-width:92vw;max-height:86vh;object-fit:contain}
+#lb.on{display:flex}#lb img,#lb video{max-width:92vw;max-height:86vh;object-fit:contain}#lb video{display:none;background:#000}#lb.vid video{display:block}#lb.vid img{display:none}
 #lb button{position:absolute;background:none;border:0;color:#F5F1EA;font-size:30px;width:56px;height:56px;cursor:pointer}
 #lb .x{top:14px;right:14px}#lb .p{left:10px;top:50%;margin-top:-28px}#lb .n{right:10px;top:50%;margin-top:-28px}
 #lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#C9CFD1;font-size:14px;margin:0}
 </style>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фото"><img alt=""><p></p><button class="x" aria-label="Закрыть">×</button><button class="p" aria-label="Предыдущее">←</button><button class="n" aria-label="Следующее">→</button></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фото"><img alt=""><video muted loop playsinline controls preload="auto"></video><p></p><button class="x" aria-label="Закрыть">×</button><button class="p" aria-label="Предыдущее">←</button><button class="n" aria-label="Следующее">→</button></div>
 
 <script>
 {
@@ -837,7 +837,7 @@ const fig=(k,a,c,h)=>`<figure><img src="a/${k}.webp" alt="${a}" loading="lazy" d
 const rfig=r=>{const ph=[[r[0],r[1]],...(r[3]||[])],m=ph.length>1;return `<figure${m?' class="ss"':''}><div class="fr">${ph.map((p,i)=>`<img src="a/${p[0]}.webp?v=2012c" alt="${p[1]}" loading="lazy" data-lb="rooms"${i?' class="nx"':''}>`).join('')}${m?`<i class="dots">${ph.map((_,i)=>`<b${i?'':' class="on"'}></b>`).join('')}</i>`:''}</div><figcaption>${r[2]}</figcaption></figure>`};
 $('#rooms').innerHTML=rooms.map(rfig).join('');
 
-$('#vids').innerHTML=vids.map(v=>`<figure><video src="a/${v[0]}.mp4" data-poster="a/${v[0]}_poster.webp" muted loop playsinline preload="none" data-auto aria-label="${v[1]}"></video><figcaption>${v[2]}</figcaption></figure>`).join('');
+$('#vids').innerHTML=vids.map(v=>`<figure><video src="a/${v[0]}.mp4" data-poster="a/${v[0]}_poster.webp" muted loop playsinline preload="none" data-auto data-lb="vids" style="cursor:zoom-in" aria-label="${v[1]}"></video><figcaption>${v[2]}</figcaption></figure>`).join('');
 $('#engGal').innerHTML=eng.map(e=>fig(e[0],e[1],e[2],'eng')).join('');
 $('#matGrid').innerHTML=mat.map(m=>`<div${m[3]?' class="ss"':''}><div class="ph fr"><img src="a/${m[0]}.webp?v=2012c" alt="${m[1]}: крупный план" loading="lazy" data-lb="mat">${(m[3]||[]).map(p=>`<img class="nx" src="a/${p[0]}.webp?v=2012c" alt="${p[1]}" loading="lazy" data-lb="mat">`).join('')}${m[3]?`<i class="dots">${[0,...m[3]].map((_,i)=>`<b${i?'':' class="on"'}></b>`).join('')}</i>`:''}</div><h3>${m[1]}</h3><p>${m[2]}</p></div>`).join('');
 const bindSS=()=>$$('.ss').forEach(f=>{const fr=$('.fr',f),im=$$('img',f),d=$$('.dots b',f);let k=0;
@@ -915,14 +915,16 @@ new ResizeObserver(()=>{sizeP();draw()}).observe(pv);
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setPano(0)}},{rootMargin:"900px"}).observe(document.getElementById("pano"));requestAnimationFrame(loop);
 
 /* lightbox */
-const lb=$('#lb'),li=$('img',lb),lp=$('p',lb);let set=[],k=0;
-function show(){li.src=set[k].src;li.alt=set[k].alt;lp.textContent=set[k].alt}
+const lb=$('#lb'),li=$('img',lb),lv=$('video',lb),lp=$('p',lb);let set=[],k=0;
+function show(){const e=set[k],isV=e.tagName==='VIDEO';lb.classList.toggle('vid',isV);if(isV){li.removeAttribute('src');lv.poster=e.poster||e.dataset.poster||'';lv.src=e.getAttribute('src');lv.play().catch(()=>{});lp.textContent=e.getAttribute('aria-label')||''}else{lv.pause();lv.removeAttribute('src');lv.load();li.src=e.src;li.alt=e.alt;lp.textContent=e.alt}}
+function closeLb(){lb.classList.remove('on');lv.pause();lv.removeAttribute('src');lv.load()}
 function bindLb(){$$('[data-lb]').forEach(im=>im.onclick=()=>{set=$$(`[data-lb="${im.dataset.lb}"]`);k=set.indexOf(im);show();lb.classList.add('on');$('.x',lb).focus()})}
 $$('#site .gp,#site figure img,.views img,#house img.rv').forEach(im=>im.dataset.lb=im.dataset.lb||'misc');
 bindLb();plan();
-$('.x',lb).onclick=()=>lb.classList.remove('on');$('.p',lb).onclick=()=>{k=(k-1+set.length)%set.length;show()};$('.n',lb).onclick=()=>{k=(k+1)%set.length;show()};
-lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')$('.p',lb).click();if(e.key==='ArrowRight')$('.n',lb).click()});
+$('.x',lb).onclick=closeLb;$('.p',lb).onclick=()=>{k=(k-1+set.length)%set.length;show()};$('.n',lb).onclick=()=>{k=(k+1)%set.length;show()};
+lb.onclick=e=>{if(e.target===lb)closeLb()};
+{let sx=0,sy=0;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)$(dx<0?'.n':'.p',lb).click()},{passive:true})}
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')$('.p',lb).click();if(e.key==='ArrowRight')$('.n',lb).click()});
 
 }
 addEventListener('load',()=>setTimeout(()=>{document.querySelectorAll('#hero source[data-srcset]').forEach(e=>{e.srcset=e.dataset.srcset;e.removeAttribute('data-srcset')});document.querySelectorAll('#hero img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')})},600));
