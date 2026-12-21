@@ -584,8 +584,8 @@ new IntersectionObserver(async es=>{xOn=es[0].isIntersecting;if(xOn){const H=awa
 <li data-k="h2"><i>2</i><div><b>Водяной тёплый пол</b><span>На всех трёх уровнях: около 24 контуров. Трубы лежат в стяжке на плите перекрытия, сверху паркет или плитка.</span></div></li>
 <li data-k="h3"><i>3</i><div><b>Конвекторы в полу</b><span>У панорамных окон встроены внутрипольные конвекторы: они прогревают зону у стекла.</span></div></li>
 <li data-k="h4"><i>4</i><div><b>12 зон с термостатами</b><span>Цоколь — 1 зона, первый этаж — 4, второй — 7. Температура задаётся в каждой комнате отдельно.</span></div></li>
-<li data-k="u1"><i>1</i><div><b>Своя скважина</b><span>Вода в дом идёт из собственной скважины на участке.</span></div></li>
-<li data-k="u2"><i>2</i><div><b>Баки и водоподготовка</b><span>В инженерной: накопительные баки с насосами, фильтры, отдельный бак для автополива сада.</span></div></li>
+<li data-k="u1"><i>1</i><div><b>Центральные сети</b><span>Центральные водопровод и канализация, магистральный газ. Скважина на участке — для автополива сада и как резерв.</span></div></li>
+<li data-k="u2"><i>2</i><div><b>Очистка воды</b><span>Вода в дом проходит через отдельную станцию очистки и фильтры. В инженерной — накопительные баки с насосами и отдельный бак для автополива.</span></div></li>
 <li data-k="u3"><i>3</i><div><b>Разводка по дому</b><span>Холодная и горячая вода к кухне и четырём санузлам. Горячая вода с рециркуляцией: не нужно ждать у крана.</span></div></li>
 <li data-k="u4"><i>4</i><div><b>Электрощит</b><span>Щиты и разводка по исполнительной документации 2024 года, отдельные линии на кровлю, парковку и подсветку фасада.</span></div></li>
 <li data-k="u5"><i>5</i><div><b>15 кВт</b><span>Выделенная мощность 15 кВт. На парковке подведена зарядка электромобиля.</span></div></li>
@@ -679,6 +679,25 @@ set('b')})();
 #seasons .stext{max-width:720px;margin-top:18px;color:#4A5357}
 @media(max-width:900px){#seasons .sgrid{grid-template-columns:1fr 1fr}#seasons .sgrid figure:first-child{grid-column:1/-1}#seasons .sgrid img,#seasons .sgrid video{height:300px}#seasons .sgrid figure:first-child img,#seasons .sgrid figure:first-child video{height:460px}}
 </style>
+<style>
+#night .ngrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:28px}
+#night .ngrid figure{margin:0;position:relative;overflow:hidden;background:#11171A}
+#night .ngrid .side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+#night .ngrid img,#night .ngrid video{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+#night .ngrid .big{height:clamp(480px,62vw,820px)}
+#night .ngrid figcaption{position:absolute;left:12px;bottom:10px;font:500 12px Manrope,sans-serif;letter-spacing:.06em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+@media(max-width:900px){#night .ngrid{grid-template-columns:1fr}#night .ngrid .big{height:560px}#night .ngrid .side{grid-template-rows:none;grid-template-columns:1fr 1fr}#night .ngrid .side figure{height:340px}}
+</style>
+<section id="night" class="dark sec"><div class="wrap">
+<div class="rv"><p class="over">Вечером</p><h2 class="h2">Дом в свете подсветки</h2><p class="lead" style="max-width:720px">Архитектурная подсветка по отдельной схеме проекта: карнизы, простенки, дорожки и сад. Из панорамных окон — тёплый свет люстр.</p></div>
+<div class="ngrid rv">
+<figure class="big"><img src="a/n_fasad.webp" alt="Фасад вечером: подсветка карнизов и простенков, свет в окнах, мокрые плиты дорожки" loading="lazy" data-lb="night"><figcaption>Декабрь 2026</figcaption></figure>
+<div class="side">
+<figure><video src="a/v_vecher.mp4" data-poster="a/v_vecher_poster.webp" muted loop playsinline preload="none" data-auto data-lb="night" aria-label="Вечером: от кованой калитки к дому"></video><figcaption>Видео · от калитки к дому</figcaption></figure>
+<figure><img src="a/n_kalitka.webp" alt="Кованая калитка и фасад вечером" loading="lazy" data-lb="night"><figcaption>Декабрь 2026</figcaption></figure>
+</div></div>
+</div></section>
+
 <section id="seasons" class="sec" style="padding-top:0"><div class="wrap">
 <div class="rv"><p class="over">Круглый год</p><h2 class="h2">Дом в каждом сезоне</h2><p class="stext" style="margin-top:0">Фото и видео владельцев за год жизни в доме, без постановки.</p></div>
 <div class="stabs rv" id="stabs" role="tablist"><button class="on" data-s="0" role="tab">Весна</button><button data-s="1" role="tab">Лето</button><button data-s="2" role="tab">Осень</button><button data-s="3" role="tab">Зима</button></div>
@@ -818,8 +837,8 @@ const floors=[
  {id:'s',label:'Участок',img:'genplan',title:'Участок · 5,2 сотки',text:'Дом, бассейн 3,5 × 5,5 м, площадка у бассейна, парковка на 2 машины с приводами ворот и зарядкой электромобиля, на её крыше терраса. Сад с автополивом.',rooms:[]}];
 const panos=[['pano_1719','Гостиная',3353,0],['pano_1521','Кухня',4595,0],['pano_1520','Каминная',4264,0],['pano_1973','Хозяйская спальня и ванная',5267,0],['pano_1915','Кабинет',4222,0],['pano_1834','Спальня с балконом',5830,1],['pano_1795','Гостевая спальня',4318,0],['pano_2161','Сауна',4817,0]];
 const acc=[
- ['Отопление и горячая вода','Два газовых котла: напольный Ferroli Pegasus D отапливает дом, настенный Kotitonttu серии Toivo греет бассейн. Три контура на насосных группах STOUT, циркуляционные насосы Grundfos и ESPA, водяной тёплый пол на всех уровнях, конвекторы в полу у остекления, бойлер горячей воды с рециркуляцией.',[['Котёл дома','Ferroli Pegasus D'],['Котёл бассейна','Kotitonttu Toivo'],['Насосы','STOUT · Grundfos · ESPA']],'e_kotelnaya','Котельная: котлы, насосные группы, расширительный бак'],
- ['Вода','Собственная скважина, накопительные баки в инженерной, фильтры, отдельный бак для автополива сада.',[['Источник','своя скважина'],['Полив сада','отдельный бак, автоматически']],'e_baki','Накопительный бак воды в инженерной'],
+ ['Отопление и горячая вода','Газ магистральный. Два газовых котла: напольный Ferroli Pegasus D отапливает дом, настенный Kotitonttu серии Toivo греет бассейн. Три контура на насосных группах STOUT, циркуляционные насосы Grundfos и ESPA, водяной тёплый пол на всех уровнях, конвекторы в полу у остекления, бойлер горячей воды с рециркуляцией.',[['Котёл дома','Ferroli Pegasus D'],['Котёл бассейна','Kotitonttu Toivo'],['Насосы','STOUT · Grundfos · ESPA']],'e_kotelnaya','Котельная: котлы, насосные группы, расширительный бак'],
+ ['Вода и канализация','Центральные водопровод и канализация. Вода проходит через отдельную станцию очистки и фильтры, в инженерной — накопительные баки с насосами. Скважина на участке — для автополива сада и как резерв.',[['Водопровод','центральный'],['Канализация','центральная'],['Очистка','станция и фильтры'],['Скважина','автополив и резерв']],'e_baki','Накопительный бак воды в инженерной'],
  ['Электричество и климат','Выделенная мощность 15 кВт. Щиты и разводка по исполнительной документации 2024 года, зарядка электромобиля, подсветка фасада. Сплит-системы в комнатах, электроприводы штор, жалюзи и москитных сеток.',[['Мощность','15 кВт'],['Электромобиль','зарядка на парковке'],['Климат','сплит-системы в комнатах']],'',''],
  ['Бассейн и сауна','Бассейн 3,5 × 5,5 м, глубина 1,5 м. Подогрев от отдельного котла через теплообменник, насос Speck, песочный фильтр Pool King KP500, две станции дозирования, УФ-установка Nano-Tech NT-UV40, стабилизатор напряжения, удалённое управление. Сауна с электрокаменкой.',[['Фильтр','Pool King KP500'],['Насос и УФ','Speck · Nano-Tech NT-UV40']],'e_filtr','Песочный фильтр бассейна и насос'],
  ['Безопасность и связь','Монолитный забор на подпорной стене, приводы ворот, видеонаблюдение, домофон. Проводной интернет и Wi-Fi.',[['Ограждение','монолит, лиственница, кованая калитка'],['Видеонаблюдение','оборудование в инженерной']],'',''],
