@@ -659,7 +659,7 @@ set('b')})();
 </style>
 <section id="site" class="sec" style="padding-top:0"><div class="wrap row">
 <div class="rv"><p class="over">Plot and garden</p><h2 class="h2">520 m², private from the street</h2>
-<img class="gp" src="a/genplan_en.png" alt="Site plan: house, terrace, pool, parking, flower beds, trees and stairs" loading="lazy">
+<img class="gp" src="a/genplan_en.png?v=2212" alt="Site plan: house, terrace, pool, parking, flower beds, trees and stairs" loading="lazy">
 <p class="note" style="margin-top:10px">Schematic site plan, not tied to the address.</p></div>
 <div class="rv"><p>The garden has olive trees, oleander, strawberry tree, standard photinias, viburnum “Lucidum”, Japanese spindle, cherry laurel and false cypresses along the fence. Large paving slabs with white pebbles in the joints, a barbecue area, automatic irrigation from the private borehole and garden lighting. The solid concrete fence stands on a retaining wall with larch inserts. The double wrought-iron gate was made to order.</p>
 <p>The roof of the parking pavilion is planned as a lounge terrace with a sea view. Lighting, sockets, water and drainage are already in place; only the sofas, fire pit, grill and awning remain to be added.</p>
@@ -907,7 +907,7 @@ let fl='1';const box=$('#planBox'),furn=$('#furn');
 function plan(){const f=floors.find(x=>x.id===fl);$$('#floorTabs button').forEach(b=>b.classList.toggle('on',b.dataset.id===fl));
  const mf=['g','1','2'].includes(fl);$('#furnSw').style.visibility=mf?'visible':'hidden';
  if(fl==='3'){box.innerHTML='<video src="a/sborka.mp4" muted loop playsinline autoplay aria-label="Animation: the house assembles on the drawing"></video>'}
- else{const src=fl==='s'?'a/genplan_en.png':`a/plan_${f.img}${furn.checked?'_m':''}_en.png`;box.innerHTML=`<img src="${src}" alt="${f.title}: plan${mf&&furn.checked?' with furniture':''}" data-lb="plan" loading="lazy" decoding="async">`}
+ else{const src=fl==='s'?'a/genplan_en.png?v=2212':`a/plan_${f.img}${furn.checked?'_m':''}_en.png`;box.innerHTML=`<img src="${src}" alt="${f.title}: plan${mf&&furn.checked?' with furniture':''}" data-lb="plan" loading="lazy" decoding="async">`}
  $('#planInfo').innerHTML=`<div class="card"><h3>${f.title}</h3><p>${f.text}</p>${f.rooms.length?`<ul class="rooms">${f.rooms.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('')}</ul>`:''}</div><p class="note" style="margin-top:18px">Room areas are from the design; total area of 313.8 m² is from the official register. Furniture placed according to photos of the house.</p>`;
  bindLb()}
 $('#floorTabs').innerHTML=floors.map(f=>`<button data-id="${f.id}">${f.label}</button>`).join('');

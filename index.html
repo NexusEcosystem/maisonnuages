@@ -659,7 +659,7 @@ set('b')})();
 </style>
 <section id="site" class="sec" style="padding-top:0"><div class="wrap row">
 <div class="rv"><p class="over">Участок и сад</p><h2 class="h2">5,2 сотки, закрытые от улицы</h2>
-<img class="gp" src="a/genplan.png" alt="Генплан участка: дом, терраса, бассейн, парковка, клумбы, деревья и лестницы" loading="lazy">
+<img class="gp" src="a/genplan.png?v=2212" alt="Генплан участка: дом, терраса, бассейн, парковка, клумбы, деревья и лестницы" loading="lazy">
 <p class="note" style="margin-top:10px">Генплан схематичный, без привязки к адресу.</p></div>
 <div class="rv"><p>В саду оливы, олеандр, земляничное дерево, фотинии на штамбе, калина «Люцидум», японский бересклет, лавровишня, вдоль забора кипарисовики. Дорожки из крупных плит с белой галькой в швах, мангальная зона, автополив от собственной скважины, подсветка. Забор монолитный, на подпорной стене, со вставками из лиственницы. Двустворчатая кованая калитка сделана на заказ.</p>
 <p>Крыша парковки задумана как терраса для отдыха с видом на море. Свет, розетки, вода и водосток уже подведены, остаётся поставить диваны, очаг, гриль и маркизу.</p>
@@ -907,7 +907,7 @@ let fl='1';const box=$('#planBox'),furn=$('#furn');
 function plan(){const f=floors.find(x=>x.id===fl);$$('#floorTabs button').forEach(b=>b.classList.toggle('on',b.dataset.id===fl));
  const mf=['g','1','2'].includes(fl);$('#furnSw').style.visibility=mf?'visible':'hidden';
  if(fl==='3'){box.innerHTML='<video src="a/sborka.mp4" muted loop playsinline autoplay aria-label="Анимация: дом собирается на чертеже"></video>'}
- else{const src=fl==='s'?'a/genplan.png':`a/plan_${f.img}${furn.checked?'_m':''}.png`;box.innerHTML=`<img src="${src}" alt="${f.title}: план${mf&&furn.checked?' с расстановкой мебели':''}" data-lb="plan" loading="lazy" decoding="async">`}
+ else{const src=fl==='s'?'a/genplan.png?v=2212':`a/plan_${f.img}${furn.checked?'_m':''}.png`;box.innerHTML=`<img src="${src}" alt="${f.title}: план${mf&&furn.checked?' с расстановкой мебели':''}" data-lb="plan" loading="lazy" decoding="async">`}
  $('#planInfo').innerHTML=`<div class="card"><h3>${f.title}</h3><p>${f.text}</p>${f.rooms.length?`<ul class="rooms">${f.rooms.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('')}</ul>`:''}</div><p class="note" style="margin-top:18px">Площади помещений — по проекту; общая площадь 313,8 м² — по ЕГРН. Мебель расставлена по фото дома.</p>`;
  bindLb()}
 $('#floorTabs').innerHTML=floors.map(f=>`<button data-id="${f.id}">${f.label}</button>`).join('');
